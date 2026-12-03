@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-  <title>SAGAS CBT • Sekbin VI Gugus H. Agus Salim</title>
+  <title>SAGAS CBT • Sekbin VI Gugus H. Agus Salim Kec. Bumiayu</title>
   <meta name="theme-color" content="#0f172a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -462,16 +462,16 @@
       <div id="listAkunContainer"></div>
     </div>
 
-    <!-- TAB 8: KELOLA SEKOLAH (SUPERADMIN) -->
+    <!-- TAB 8: KELOLA SEKOLAH & GENERATOR INDEX.HTML (SUPERADMIN) -->
     <div id="adminTabSekolah" class="card hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <strong style="font-size:15px">🏫 Manajemen Sekolah Gugus</strong>
+        <strong style="font-size:15px">🏫 Manajemen Sekolah & Generator HTML</strong>
         <a id="linkMasterSheet" href="#" target="_blank" style="font-size:11.5px;font-weight:700;color:#1d4ed8;text-decoration:none;background:#dbeafe;padding:5px 9px;border-radius:8px">📘 Master Sheets</a>
       </div>
       <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:12px;margin-bottom:14px">
         <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:8px">
-          <div><label class="field-label">ID Folder GitHub *</label><input type="text" id="sekInputId" placeholder="sdnbumiayu01" style="padding:8px;text-transform:lowercase"></div>
-          <div><label class="field-label">Nama Sekolah *</label><input type="text" id="sekInputNama" placeholder="SDN Bumiayu 01" style="padding:8px"></div>
+          <div><label class="field-label">ID Folder GitHub *</label><input type="text" id="sekInputId" placeholder="sdnkaliwadas02" style="padding:8px;text-transform:lowercase"></div>
+          <div><label class="field-label">Nama Sekolah *</label><input type="text" id="sekInputNama" placeholder="SDN Kaliwadas 02" style="padding:8px"></div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
           <div><label class="field-label">Kecamatan</label><input type="text" id="sekInputKec" value="Bumiayu" style="padding:8px"></div>
@@ -562,11 +562,22 @@
   <div class="modal-actions"><button type="button" class="btn-secondary" onclick="tutupModal('modalSalinForum')">Batal</button><button type="button" class="btn-primary" onclick="eksekusiSalinForum()">Salin</button></div>
 </div></div>
 
+<div id="modalKodeGithub" class="modal-backdrop hidden"><div class="modal-box">
+  <h3 class="modal-title">🌐 File index.html Sekolah</h3>
+  <p class="modal-desc" id="kodeGithubDesc"></p>
+  <textarea id="textareaKodeGithub" rows="8" readonly style="font-family:monospace;font-size:11px;background:#f8fafc"></textarea>
+  <div class="modal-actions"><button type="button" class="btn-secondary" onclick="tutupModal('modalKodeGithub')">Tutup</button><button type="button" class="btn-primary" onclick="salinTextareaGithub()">📋 Salin Kode HTML</button></div>
+</div></div>
+
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbzXLTEXCPGr3L0e44QVFTlZaxEJ-sR3dhjFHJGT9z_Lk62foH_8i-tPmEO1Wi5_wNo6/exec";
+// Jika file ini ditaruh di folder khusus sekolah (misal: sdnpruwatan02/index.html), isi FIXED_SCHOOL_ID = "sdnpruwatan02".
+// Jika ditaruh di root master (sagascbtbmy.github.io/index.html), biarkan kosong "" agar otomatis membaca nama folder URL.
+const FIXED_SCHOOL_ID = "";
 const DEFAULT_SCHOOL_ID = "sdnpruwatan02";
 
 function detectSchoolId() {
+  if (FIXED_SCHOOL_ID) return FIXED_SCHOOL_ID.trim().toLowerCase();
   const p = new URLSearchParams(window.location.search).get("school");
   if (p) return p.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
   const seg = window.location.pathname.split("/").filter(s => s && s.toLowerCase() !== "index.html");
@@ -587,7 +598,6 @@ async function callApi(action, payload = {}) {
   return await res.json();
 }
 
-// Generator Ikon PWA SAGAS CBT (Siluet H. Agus Salim)
 (function initBrandingAndPwa() {
   const c = document.createElement("canvas");
   c.width = 512; c.height = 512;
@@ -673,8 +683,7 @@ function onRombelChange() {
 }
 
 function onSiswaChange() {
-  const val = document.getElementById('siswaSelect').value;
-  const t = document.getElementById('tokenInput');
+  const val = document.getElementById('siswaSelect').value, t = document.getElementById('tokenInput');
   if (!val) {
     document.getElementById('stepBox2').className = 'step-box active-step';
     document.getElementById('stepBox3').className = 'step-box locked-step';
@@ -765,7 +774,6 @@ function kembaliKeLayarUtama() {
   document.getElementById('startScreen').classList.remove('hidden'); document.getElementById('siswaSelect').value = ''; onSiswaChange();
 }
 
-// Proteksi Keluar Layar
 document.addEventListener('fullscreenchange', () => { if (examLockActive && !intentionalExit && !document.fullscreenElement) { violationCount++; kirimProgresKeServer(); bukaModalKunci('Peringatan: Layar Penuh Ditutup!', 'peringatan'); } });
 window.addEventListener('beforeunload', e => { if (examLockActive && !intentionalExit) { e.preventDefault(); e.returnValue = ''; } });
 window.addEventListener('popstate', () => { if (examLockActive && !intentionalExit) { history.pushState({ ujian: true }, '', location.href); bukaModalKunci('Tombol Kembali Dikunci', 'peringatan'); } });
@@ -1087,7 +1095,6 @@ function renderAnalisisDanGrafik() {
   document.getElementById('analisisKpiGrid').innerHTML = `<div class="kpi-box"><strong>${avg}</strong><span>Rata-Rata</span></div><div class="kpi-box"><strong style="color:#15803d">${tUt}</strong><span>Tuntas Utama</span></div><div class="kpi-box"><strong style="color:#1d4ed8">${tRm}</strong><span>Tuntas Remidi</span></div><div class="kpi-box"><strong style="color:#dc2626">${bTn}</strong><span>Belum Tuntas</span></div>`;
   document.getElementById('badgePersenTuntas').textContent = `${pct}% Tuntas`;
 
-  // Donut & Bar SVG
   const segs = [{ label: 'Tuntas Utama', value: tUt, color: '#16a34a' }, { label: 'Tuntas Remidi', value: tRm, color: '#2563eb' }, { label: 'Belum Tuntas', value: bTn, color: '#dc2626' }, { label: 'Belum Ujian', value: bUj, color: '#94a3b8' }];
   const tot = segs.reduce((a, b) => a + b.value, 0), circ = 2 * Math.PI * 48; let off = 0, cirH = '';
   segs.forEach(g => { if (g.value > 0 && tot > 0) { const d = (g.value / tot) * circ; cirH += `<circle cx="67.5" cy="67.5" r="48" fill="none" stroke="${g.color}" stroke-width="17" stroke-dasharray="${d} ${circ}" stroke-dashoffset="${-off}" transform="rotate(-90 67.5 67.5)"/>`; off += d; } });
@@ -1103,7 +1110,6 @@ function renderAnalisisDanGrafik() {
     return `<div class="student-bar-row"><div class="sb-head"><span>${h.absen}. ${h.nama}</span><span>Asli:${h.skorAsli ?? '-'} | Rem:${h.skorRemidi ?? '-'} → Akhir:${h.skorAkhir ?? '-'}</span></div><div class="sb-track"><div class="sb-fill" style="width:${h.skorAsli || 0}%;background:#64748b"></div></div>${h.skorRemidi !== null ? `<div class="sb-track"><div class="sb-fill" style="width:${h.skorRemidi}%;background:#f59e0b"></div></div>` : ''}<div class="sb-track"><div class="sb-fill" style="width:${h.skorAkhir || 0}%;background:${cF}"></div></div></div>`;
   }).join('');
 
-  // Butir Soal
   const pkt = adminState.paketList.find(p => p.token === tU), recs = nil.filter(n => n.token === tU && Array.isArray(n.detailJawaban) && n.detailJawaban.length);
   document.getElementById('analisisButirWrap').innerHTML = (!pkt || !recs.length) ? '<div style="font-size:12px;color:#64748b">Belum ada data jawaban untuk analisis butir soal.</div>' : pkt.soal.map((_, i) => {
     let okC = 0; recs.forEach(r => { if (r.detailJawaban[i] === 1) okC++; });
@@ -1326,7 +1332,7 @@ async function eksekusiSalinForum() {
   alert(r.pesan); if (r.ok) { tutupModal('modalSalinForum'); refreshAdminData(); }
 }
 
-// Pengaturan & Kelola Sekolah
+// Pengaturan & Kelola Sekolah + Generator File index.html Sekolah Baru
 function renderPengaturanSekolahDanAkun() {
   const sek = adminState.sekolahAktif;
   if (sek) {
@@ -1352,18 +1358,62 @@ async function tambahAkunGuruPrompt() {
   const r = await callApi('simpanAkunGuruSekolah', { pinLogin: adminPinCache, payload: { rowIndex: 0, tingkat: tgk.trim(), namaGuru: nama.trim(), pin: pin.trim(), nipGuru: '' } });
   alert(r.pesan); if (r.ok) refreshAdminData();
 }
+
+function generateHtmlUntukSekolah(schoolId, namaSekolah) {
+  const fullDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  return fullDoc
+    .replace(/const FIXED_SCHOOL_ID = "[^"]*";/, `const FIXED_SCHOOL_ID = "${schoolId}";`)
+    .replace(/<title>[^<]*<\/title>/, `<title>SAGAS CBT • ${namaSekolah}</title>`);
+}
+
+function unduhHtmlSekolah(schoolId, namaSekolah) {
+  const htmlCode = generateHtmlUntukSekolah(schoolId, namaSekolah);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([htmlCode], { type: 'text/html;charset=utf-8;' }));
+  a.download = 'index.html';
+  a.click();
+  alert(`File index.html khusus untuk ${namaSekolah} berhasil diunduh!\n\nUnggah ke folder "${schoolId}/index.html" pada repositori GitHub Anda.`);
+}
+
+function bukaModalKodeGithub(schoolId, namaSekolah) {
+  const htmlCode = generateHtmlUntukSekolah(schoolId, namaSekolah);
+  document.getElementById('kodeGithubDesc').innerHTML = `Di repositori GitHub <strong>sagascbtbmy.github.io</strong>, klik <em>Add file &gt; Create new file</em>, ketik nama file <code>${schoolId}/index.html</code>, lalu tempel kode di bawah ini:`;
+  document.getElementById('textareaKodeGithub').value = htmlCode;
+  document.getElementById('modalKodeGithub').classList.remove('hidden');
+}
+
+function salinTextareaGithub() {
+  const ta = document.getElementById('textareaKodeGithub');
+  ta.select();
+  document.execCommand('copy');
+  alert('Kode index.html sekolah berhasil disalin! Silakan tempel di GitHub.');
+}
+
 function renderTabKelolaSekolah() {
   document.getElementById('linkMasterSheet').href = adminState.masterUrl || '#';
   const c = document.getElementById('listSekolahContainer'); c.innerHTML = '';
   (adminState.daftarSekolah || []).forEach(s => {
-    c.innerHTML += `<div class="detail-box" style="background:#fff"><span class="status-chip ${s.status === 'AKTIF' ? 'chip-green' : 'chip-red'}">${s.status}</span> <strong>${s.namaSekolah}</strong><div style="font-size:11.5px;color:#64748b">Folder: /${s.schoolId}/ • Kec. ${s.kecamatan}</div><div style="margin-top:6px"><a href="${s.spreadsheetUrl}" target="_blank" class="icon-btn green-icon" style="text-decoration:none">📗 Buka Sheets</a></div></div>`;
+    c.innerHTML += `<div class="detail-box" style="background:#fff">
+      <div><span class="status-chip ${s.status === 'AKTIF' ? 'chip-green' : 'chip-red'}">${s.status}</span> <strong>${s.namaSekolah}</strong></div>
+      <div style="font-size:11.5px;color:#64748b;margin-top:2px">Folder GitHub: <code>/${s.schoolId}/index.html</code> • Kec. ${s.kecamatan}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">
+        <button type="button" class="icon-btn green-icon" onclick="unduhHtmlSekolah('${s.schoolId}','${s.namaSekolah}')">⬇ Unduh index.html</button>
+        <button type="button" class="icon-btn grid-icon" onclick="bukaModalKodeGithub('${s.schoolId}','${s.namaSekolah}')">📋 Salin Kode HTML</button>
+        <a href="${s.spreadsheetUrl}" target="_blank" class="icon-btn amber-icon" style="text-decoration:none">📗 Buka Sheets</a>
+      </div>
+    </div>`;
   });
 }
+
 async function simpanProfilSekolahBtn() {
-  const b = document.getElementById('btnSimpanSekolah'); b.disabled = true;
-  const r = await callApi('simpanProfilSekolah', { pin: adminPinCache, payload: { schoolId: document.getElementById('sekInputId').value.trim(), namaSekolah: document.getElementById('sekInputNama').value.trim(), kecamatan: document.getElementById('sekInputKec').value.trim(), kabupaten: document.getElementById('sekInputKab').value.trim(), pinAdmin: document.getElementById('sekInputPinAdmin').value.trim(), kodeKeluar: document.getElementById('sekInputKodeKeluar').value.trim(), status: document.getElementById('sekInputStatus').value } });
-  b.disabled = false; alert(r.pesan); if (r.ok) { currentSchoolId = r.schoolId; refreshAdminData(); }
+  const b = document.getElementById('btnSimpanSekolah'); b.disabled = true; b.textContent = 'Membuat Database...';
+  const sId = document.getElementById('sekInputId').value.trim().toLowerCase();
+  const sNama = document.getElementById('sekInputNama').value.trim();
+  const r = await callApi('simpanProfilSekolah', { pin: adminPinCache, payload: { schoolId: sId, namaSekolah: sNama, kecamatan: document.getElementById('sekInputKec').value.trim(), kabupaten: document.getElementById('sekInputKab').value.trim(), pinAdmin: document.getElementById('sekInputPinAdmin').value.trim(), kodeKeluar: document.getElementById('sekInputKodeKeluar').value.trim(), status: document.getElementById('sekInputStatus').value } });
+  b.disabled = false; b.textContent = '🏫 Simpan & Buat Database Sekolah'; alert(r.pesan);
+  if (r.ok) { currentSchoolId = r.schoolId; refreshAdminData(); }
 }
+
 async function simpanPinSuperBaru() {
   const r = await callApi('ubahPinSuperadmin', { pinLama: adminPinCache, pinBaru: document.getElementById('inputPinSuperBaru').value.trim() });
   alert(r.pesan); if (r.ok) { adminPinCache = r.pinBaru; document.getElementById('inputPinSuperBaru').value = ''; }
