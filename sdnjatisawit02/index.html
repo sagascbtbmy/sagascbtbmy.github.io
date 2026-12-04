@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-  <title>SAGAS CBT • SD Negeri Jatisawit 01</title>
+  <title>SAGAS CBT • SD Negeri Jatisawit 02</title>
   <meta name="theme-color" content="#0f172a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -158,7 +158,7 @@
           <div class="brand-sub">Sistem Asesmen di Gugus H. Agus Salim<br>Platform Ujian Digital Terpadu Sekbin VI Kec. Bumiayu</div>
         </div>
       </div>
-      <div class="school-pill" id="lblHeaderSekolah">SD Negeri Jatisawit 01</div>
+      <div class="school-pill" id="lblHeaderSekolah">SD Negeri Jatisawit 02</div>
     </div>
 
     <div class="card">
@@ -242,7 +242,7 @@
     <div class="school-header" style="padding:14px">
       <div class="school-pill" id="adminRoleBadge" style="margin-bottom:6px">PANEL GURU</div>
       <h1 style="font-size:17px;color:#fff;margin:0" id="adminHeaderName">Monitoring Asesmen</h1>
-      <div class="brand-sub" id="adminHeaderSub">SD Negeri Jatisawit 01</div>
+      <div class="brand-sub" id="adminHeaderSub">SD Negeri Jatisawit 02</div>
     </div>
 
     <div class="no-print" style="display:flex;gap:8px;margin-bottom:12px">
@@ -490,7 +490,7 @@
 </div></div>
 
 <div id="modalLoginAdmin" class="modal-backdrop hidden"><div class="modal-box">
-  <h3 class="modal-title">🔐 Masuk Panel SD Negeri Jatisawit 01</h3>
+  <h3 class="modal-title">🔐 Masuk Panel SD Negeri Jatisawit 02</h3>
   <p class="modal-desc">Masukkan <strong>Kode Guru (Kelas 1–6)</strong> atau <strong>Kode Admin Sekolah</strong>.</p>
   <input type="password" id="adminPinInput" class="token-input" inputmode="numeric" placeholder="••••••" onkeydown="if(event.key==='Enter')prosesLoginAdmin()">
   <div class="modal-actions"><button type="button" class="btn-secondary" onclick="tutupModal('modalLoginAdmin')">Batal</button><button type="button" class="btn-primary" id="btnLoginAdmin" onclick="prosesLoginAdmin()">Masuk</button></div>
@@ -520,7 +520,7 @@
 
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbzXLTEXCPGr3L0e44QVFTlZaxEJ-sR3dhjFHJGT9z_Lk62foH_8i-tPmEO1Wi5_wNo6/exec";
-const FIXED_SCHOOL_ID = "sdnjatisawit01";
+const FIXED_SCHOOL_ID = "sdnjatisawit02";
 let currentSchoolId = FIXED_SCHOOL_ID;
 
 async function callApi(action, payload = {}) {
@@ -559,7 +559,7 @@ async function callApi(action, payload = {}) {
   document.getElementById("appleTouchIcon").href = png;
   document.getElementById("favIcon").href = png;
   document.getElementById("logoAgusSalimSlot").innerHTML = '<img src="' + png + '" alt="SAGAS CBT">';
-  const manifest = { name: "SAGAS CBT • SD Negeri Jatisawit 01", short_name: "SAGAS CBT", start_url: window.location.href, display: "standalone", background_color: "#0f172a", theme_color: "#0f172a", icons: [{ src: png, sizes: "512x512", type: "image/png" }] };
+  const manifest = { name: "SAGAS CBT • SD Negeri Jatisawit 02", short_name: "SAGAS CBT", start_url: window.location.href, display: "standalone", background_color: "#0f172a", theme_color: "#0f172a", icons: [{ src: png, sizes: "512x512", type: "image/png" }] };
   document.getElementById("webManifest").href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
 })();
 
