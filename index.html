@@ -3,449 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-  <title>SAGAS CBT • Portal Utama Sekbin VI Gugus H. Agus Salim</title>
-  <meta name="theme-color" content="#0f172a">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="SAGAS CBT">
-  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180">
-  <link id="favIcon" rel="icon" type="image/png" sizes="512x512">
-  <link id="webManifest" rel="manifest">
-  <style>
-    *{box-sizing:border-box;font-family:'Segoe UI',Roboto,-apple-system,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-    body{background:#eef2f6;color:#0f172a;margin:0;min-height:100vh;display:flex;flex-direction:column}
-    .app-wrap{width:100%;max-width:680px;margin:0 auto;padding:12px 12px 80px;flex:1}
-    .hidden{display:none!important}
-    .school-header{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 65%,#1d4ed8 100%);color:#fff;border-radius:18px;padding:16px;text-align:center;box-shadow:0 8px 20px rgba(15,23,42,.18);margin-bottom:14px;border-bottom:3px solid #f59e0b}
-    .brand-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px;text-align:left}
-    .brand-logo{width:54px;height:54px;border-radius:14px;background:#0f172a;border:2px solid #fbbf24;flex-shrink:0;overflow:hidden}
-    .brand-logo img{width:100%;height:100%;display:block}
-    .brand-titles h1{margin:0;font-size:19px;font-weight:900;letter-spacing:.5px;color:#fbbf24}
-    .brand-sub{font-size:11px;opacity:.92;line-height:1.35;margin-top:2px}
-    .school-pill{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);padding:5px 14px;border-radius:999px;font-size:12px;font-weight:800;margin-top:4px}
-    .card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 12px rgba(15,23,42,.06);border:1px solid #e2e8f0;margin-bottom:14px}
-    label.field-label{display:block;font-weight:700;font-size:12.5px;margin-bottom:5px;color:#1e293b}
-    select,input[type=text],input[type=password],input[type=number],textarea{width:100%;padding:10px 12px;border:2px solid #cbd5e1;border-radius:11px;font-size:14px;background:#fff;color:#0f172a;margin-bottom:10px}
-    select:focus,input:focus,textarea:focus{outline:none;border-color:#2563eb}
-    .token-input{text-transform:uppercase;font-weight:800;letter-spacing:2px;text-align:center;font-size:16px!important}
-    .btn-primary{width:100%;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border:none;padding:12px;border-radius:12px;font-size:14.5px;font-weight:700;cursor:pointer}
-    .btn-primary:disabled{background:#94a3b8;cursor:not-allowed}
-    .btn-secondary{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;padding:11px;border-radius:10px;font-weight:700;font-size:13.5px;cursor:pointer}
-    .btn-danger{background:#dc2626;color:#fff;border:none;padding:11px;border-radius:10px;font-weight:700;font-size:13.5px;cursor:pointer}
-    .icon-btn{border:1.5px solid #cbd5e1;background:#f8fafc;color:#1e293b;border-radius:10px;padding:6px 10px;font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
-    .icon-btn.grid-icon{background:#eff6ff;border-color:#93c5fd;color:#1d4ed8}
-    .icon-btn.green-icon{background:#f0fdf4;border-color:#86efac;color:#15803d}
-    .icon-btn.amber-icon{background:#fffbeb;border-color:#fcd34d;color:#92400e}
-    .icon-btn.lock-icon{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
-    .school-link-card{display:flex;justify-content:space-between;align-items:center;padding:12px;border:1.5px solid #e2e8f0;border-radius:12px;margin-bottom:8px;text-decoration:none;color:#0f172a;background:#f8fafc}
-    .school-link-card:hover{border-color:#2563eb;background:#eff6ff}
-    .dev-footer{text-align:center;font-size:11.5px;color:#475569;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:11px;line-height:1.5}
-    .dev-footer strong{color:#0f172a;display:block;font-size:12px}
-    .admin-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
-    .tab-btn{padding:9px 11px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;font-size:11.5px;font-weight:700;color:#475569;cursor:pointer;white-space:nowrap;flex-shrink:0}
-    .tab-btn.active{background:#1e3a8a;border-color:#1e3a8a;color:#fff}
-    .detail-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;font-size:12.5px;margin-bottom:10px;line-height:1.5}
-    .status-chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700}
-    .chip-green{background:#dcfce7;color:#15803d}.chip-red{background:#fee2e2;color:#b91c1c}.chip-blue{background:#dbeafe;color:#1d4ed8}
-    .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.78);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:14px;z-index:100}
-    .modal-box{background:#fff;width:100%;max-width:480px;border-radius:18px;padding:18px;max-height:90vh;overflow-y:auto}
-    .modal-title{font-size:16.5px;font-weight:800;margin:0 0 8px}
-    .modal-desc{font-size:13.5px;color:#475569;line-height:1.5;margin:0 0 12px}
-    .modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .table-wrap{overflow-x:auto}
-    table{width:100%;border-collapse:collapse;font-size:12px}
-    th,td{padding:8px 6px;border-bottom:1px solid #e2e8f0;text-align:left}
-    th{background:#f1f5f9;font-weight:700}
-  </style>
-</head>
-<body>
-<div class="app-wrap">
-
-  <!-- 1. PORTAL UTAMA GUGUS (PUBLIK) -->
-  <div id="portalScreen">
-    <div class="school-header">
-      <div class="brand-row">
-        <div class="brand-logo" id="logoAgusSalimSlot"></div>
-        <div class="brand-titles">
-          <h1>SAGAS CBT</h1>
-          <div class="brand-sub">Sistem Asesmen di Gugus H. Agus Salim<br>Platform Ujian Digital Terpadu Sekbin VI Kec. Bumiayu</div>
-        </div>
-      </div>
-      <div class="school-pill">PORTAL UTAMA GUGUS H. AGUS SALIM</div>
-    </div>
-
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <strong style="font-size:14.5px">🏫 Pilih Sekolah Peserta Asesmen:</strong>
-        <button type="button" class="icon-btn" onclick="muatPortalSekolah()" style="padding:4px 8px;font-size:11px">🔄 Segarkan</button>
-      </div>
-      <div id="portalSchoolList">
-        <div class="detail-box">Memuat daftar sekolah terdaftar...</div>
-      </div>
-    </div>
-
-    <div class="card" style="padding:12px">
-      <button class="btn-primary" onclick="bukaModalSuperadmin()">🔐 Masuk Panel Superadmin Pengembang</button>
-    </div>
-
-    <div class="dev-footer">
-      <strong>Pengembang: Arif Setiawan, M.Pd.</strong>
-      NIP 199301242024211008 • Sekbin VI Gugus H. Agus Salim Kec. Bumiayu
-    </div>
-  </div>
-
-  <!-- 2. DASHBOARD SUPERADMIN -->
-  <div id="superadminScreen" class="hidden">
-    <div class="school-header" style="padding:14px">
-      <div class="school-pill" style="margin-bottom:6px">SUPERADMIN PENGEMBANG • GUGUS H. AGUS SALIM</div>
-      <h1 style="font-size:17px;color:#fff;margin:0">Arif Setiawan, M.Pd.</h1>
-      <div class="brand-sub">Kendali Penuh Sekolah, Database & Generator GitHub</div>
-    </div>
-
-    <div style="display:flex;gap:8px;margin-bottom:12px">
-      <button class="btn-secondary" style="flex:1" onclick="keluarSuperadmin()">← Keluar Superadmin</button>
-      <button class="btn-primary" style="flex:1;padding:10px" onclick="refreshSuperadmin()">🔄 Segarkan Data</button>
-    </div>
-
-    <div class="admin-tabs">
-      <button class="tab-btn active" id="tabBtnSekolah" onclick="pilihTabSuper('sekolah')">🏫 Kelola Sekolah & Generator HTML</button>
-      <button class="tab-btn" id="tabBtnMonitor" onclick="pilihTabSuper('monitor')">📊 Pantau Data Sekolah</button>
-      <button class="tab-btn" id="tabBtnKeamanan" onclick="pilihTabSuper('keamanan')">🔐 Keamanan Superadmin</button>
-    </div>
-
-    <!-- TAB 1: KELOLA SEKOLAH -->
-    <div id="superTabSekolah" class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <strong style="font-size:15px">🏫 Tambah / Edit Sekolah Gugus</strong>
-        <a id="linkMasterSheet" href="#" target="_blank" style="font-size:11.5px;font-weight:700;color:#1d4ed8;text-decoration:none;background:#dbeafe;padding:5px 9px;border-radius:8px">📘 Master Sheets</a>
-      </div>
-
-      <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:12px;margin-bottom:14px">
-        <input type="hidden" id="sekOldId" value="">
-        <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:8px">
-          <div><label class="field-label">ID Folder GitHub (huruf kecil) *</label><input type="text" id="sekInputId" placeholder="sdnkaliwadas01" style="padding:8px;text-transform:lowercase"></div>
-          <div><label class="field-label">Nama Sekolah *</label><input type="text" id="sekInputNama" placeholder="SDN Kaliwadas 01" style="padding:8px"></div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          <div><label class="field-label">Kecamatan</label><input type="text" id="sekInputKec" value="Bumiayu" style="padding:8px"></div>
-          <div><label class="field-label">Kabupaten</label><input type="text" id="sekInputKab" value="Brebes" style="padding:8px"></div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
-          <div><label class="field-label">PIN Admin SD</label><input type="text" id="sekInputPinAdmin" value="170845" style="padding:8px;text-align:center;font-weight:700"></div>
-          <div><label class="field-label">Kode Keluar</label><input type="text" id="sekInputKodeKeluar" value="80808" style="padding:8px;text-align:center;font-weight:700"></div>
-          <div><label class="field-label">Status</label><select id="sekInputStatus" style="padding:8px"><option value="AKTIF">AKTIF</option><option value="NONAKTIF">NONAKTIF</option></select></div>
-        </div>
-        <div style="display:flex;gap:8px">
-          <button type="button" class="btn-secondary hidden" id="btnBatalEditSekolah" onclick="resetFormSekolah()">Batal Edit</button>
-          <button type="button" class="btn-primary" id="btnSimpanSekolah" onclick="simpanProfilSekolahBtn()">🏫 Simpan & Buat Database Sekolah</button>
-        </div>
-      </div>
-
-      <strong style="font-size:14px;display:block;margin-bottom:8px">Daftar Sekolah Terdaftar:</strong>
-      <div id="listSekolahContainer"></div>
-    </div>
-
-    <!-- TAB 2: PANTAU DATA SEKOLAH -->
-    <div id="superTabMonitor" class="card hidden">
-      <label class="field-label">Pilih Sekolah untuk Dipantau:</label>
-      <select id="superSelectSchoolMonitor" onchange="muatDetailSekolahSuper()" style="padding:9px"></select>
-      <div id="superMonitorSummary"></div>
-    </div>
-
-    <!-- TAB 3: KEAMANAN -->
-    <div id="superTabKeamanan" class="card hidden">
-      <strong style="font-size:14.5px;display:block;margin-bottom:6px;color:#b91c1c">🔐 Ubah PIN Superadmin (Portal Utama)</strong>
-      <p style="font-size:12px;color:#64748b;margin-top:0">PIN ini hanya dapat digunakan pada portal utama <code>https://sagascbtbmy.github.io/</code>.</p>
-      <input type="text" id="inputPinSuperBaru" class="token-input" placeholder="PIN Superadmin baru">
-      <button type="button" class="btn-danger" style="width:100%" onclick="simpanPinSuperBaru()">Simpan PIN Superadmin Baru</button>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL LOGIN SUPERADMIN -->
-<div id="modalLoginSuper" class="modal-backdrop hidden"><div class="modal-box">
-  <h3 class="modal-title">🔐 Login Superadmin Gugus</h3>
-  <p class="modal-desc">Masukkan Kode Akses Superadmin (hanya berlaku di Portal Utama).</p>
-  <input type="password" id="superPinInput" class="token-input" inputmode="numeric" placeholder="•••••" onkeydown="if(event.key==='Enter')prosesLoginSuperadmin()">
-  <div class="modal-actions">
-    <button type="button" class="btn-secondary" onclick="tutupModal('modalLoginSuper')">Batal</button>
-    <button type="button" class="btn-primary" id="btnLoginSuper" onclick="prosesLoginSuperadmin()">Masuk</button>
-  </div>
-</div></div>
-
-<!-- MODAL SALIN KODE INDEX.HTML SEKOLAH -->
-<div id="modalKodeGithub" class="modal-backdrop hidden"><div class="modal-box">
-  <h3 class="modal-title">🌐 Kode index.html Sekolah</h3>
-  <p class="modal-desc" id="kodeGithubDesc"></p>
-  <textarea id="textareaKodeGithub" rows="9" readonly style="font-family:monospace;font-size:11px;background:#f8fafc"></textarea>
-  <div class="modal-actions">
-    <button type="button" class="btn-secondary" onclick="tutupModal('modalKodeGithub')">Tutup</button>
-    <button type="button" class="btn-primary" onclick="salinTextareaGithub()">📋 Salin Kode HTML</button>
-  </div>
-</div></div>
-
-<script>
-const API_URL = "https://script.google.com/macros/s/AKfycbzXLTEXCPGr3L0e44QVFTlZaxEJ-sR3dhjFHJGT9z_Lk62foH_8i-tPmEO1Wi5_wNo6/exec";
-let superPinCache = "";
-let superState = null;
-
-async function callApi(action, payload = {}) {
-  const res = await fetch(API_URL, {
-    method: "POST",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify(Object.assign({ action, isMasterPortal: true }, payload))
-  });
-  return await res.json();
-}
-
-(function initBrandingAndPwa() {
-  const c = document.createElement("canvas");
-  c.width = 512; c.height = 512;
-  const ctx = c.getContext("2d");
-  const g = ctx.createLinearGradient(0, 0, 512, 512);
-  g.addColorStop(0, "#1e3a8a"); g.addColorStop(1, "#0f172a");
-  ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 512);
-  ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 14;
-  ctx.beginPath(); ctx.arc(256, 256, 224, 0, Math.PI * 2); ctx.stroke();
-  ctx.fillStyle = "#1e293b"; ctx.beginPath(); ctx.moveTo(108, 468); ctx.quadraticCurveTo(256, 370, 404, 468); ctx.fill();
-  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(204, 382); ctx.lineTo(256, 458); ctx.lineTo(308, 382); ctx.fill();
-  ctx.fillStyle = "#dc2626"; ctx.fillRect(247, 398, 18, 56);
-  ctx.fillStyle = "#f1c27d"; ctx.beginPath(); ctx.ellipse(256, 268, 92, 108, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = "#090d16"; ctx.beginPath(); ctx.moveTo(158, 206); ctx.quadraticCurveTo(256, 106, 354, 206); ctx.lineTo(344, 224); ctx.lineTo(168, 224); ctx.fill();
-  ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 10;
-  ctx.beginPath(); ctx.arc(214, 256, 32, 0, Math.PI * 2); ctx.stroke();
-  ctx.beginPath(); ctx.arc(298, 256, 32, 0, Math.PI * 2); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(246, 256); ctx.lineTo(266, 256); ctx.stroke();
-  ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(214, 256, 8, 0, Math.PI * 2); ctx.arc(298, 256, 8, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = "#334155"; ctx.beginPath(); ctx.ellipse(256, 316, 44, 11, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(226, 344); ctx.quadraticCurveTo(256, 406, 286, 344); ctx.fill();
-  ctx.fillStyle = "#fbbf24"; ctx.font = "900 40px sans-serif"; ctx.textAlign = "center"; ctx.fillText("SAGAS CBT", 256, 495);
-
-  const png = c.toDataURL("image/png");
-  document.getElementById("appleTouchIcon").href = png;
-  document.getElementById("favIcon").href = png;
-  document.getElementById("logoAgusSalimSlot").innerHTML = `<img src="${png}" alt="SAGAS CBT">`;
-  const manifest = { name: "SAGAS CBT • Gugus H. Agus Salim", short_name: "SAGAS CBT", start_url: window.location.href, display: "standalone", background_color: "#0f172a", theme_color: "#0f172a", icons: [{ src: png, sizes: "512x512", type: "image/png" }] };
-  document.getElementById("webManifest").href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
-})();
-
-window.addEventListener("DOMContentLoaded", muatPortalSekolah);
-
-async function muatPortalSekolah() {
-  const box = document.getElementById("portalSchoolList");
-  box.innerHTML = '<div class="detail-box">Memuat daftar sekolah...</div>';
-  try {
-    const res = await callApi("getPortalSchools");
-    const list = (res.daftarSekolah || []).filter(s => s.status === "AKTIF");
-    if (!list.length) {
-      box.innerHTML = '<div class="detail-box">Belum ada sekolah aktif. Silakan masuk sebagai Superadmin untuk menambahkan sekolah.</div>';
-      return;
-    }
-    box.innerHTML = list.map(s => `
-      <a href="./${s.schoolId}/" class="school-link-card">
-        <div>
-          <strong style="font-size:14.5px;color:#1e3a8a">${s.namaSekolah}</strong>
-          <div style="font-size:11.5px;color:#64748b">Kec. ${s.kecamatan} • Kab. ${s.kabupaten}</div>
-        </div>
-        <span style="font-weight:800;color:#2563eb;font-size:13px">Masuk →</span>
-      </a>
-    `).join("");
-  } catch (e) {
-    box.innerHTML = '<div class="detail-box">Gagal memuat daftar sekolah. Klik Segarkan.</div>';
-  }
-}
-
-function bukaModalSuperadmin() {
-  document.getElementById("superPinInput").value = "";
-  document.getElementById("modalLoginSuper").classList.remove("hidden");
-  setTimeout(() => document.getElementById("superPinInput").focus(), 100);
-}
-
-async function prosesLoginSuperadmin() {
-  const p = document.getElementById("superPinInput").value.trim();
-  if (!p) return;
-  const btn = document.getElementById("btnLoginSuper");
-  btn.disabled = true; btn.textContent = "Memeriksa...";
-  try {
-    const res = await callApi("loginPanelDenganPin", { pin: p, schoolId: "" });
-    btn.disabled = false; btn.textContent = "Masuk";
-    if (!res.ok || res.akun.role !== "SUPERADMIN") {
-      alert(res.pesan || "Hanya PIN Superadmin yang dapat masuk di Portal Utama.");
-      return;
-    }
-    superPinCache = p;
-    superState = res;
-    tutupModal("modalLoginSuper");
-    document.getElementById("portalScreen").classList.add("hidden");
-    document.getElementById("superadminScreen").classList.remove("hidden");
-    renderSuperadminDashboard();
-  } catch (e) {
-    btn.disabled = false; btn.textContent = "Masuk";
-    alert("Gagal terhubung ke server.");
-  }
-}
-
-async function refreshSuperadmin() {
-  const res = await callApi("loginPanelDenganPin", { pin: superPinCache, schoolId: "" });
-  if (res.ok) { superState = res; renderSuperadminDashboard(); }
-}
-
-function keluarSuperadmin() {
-  superPinCache = "";
-  superState = null;
-  document.getElementById("superadminScreen").classList.add("hidden");
-  document.getElementById("portalScreen").classList.remove("hidden");
-  muatPortalSekolah();
-}
-
-function pilihTabSuper(tab) {
-  ["sekolah", "monitor", "keamanan"].forEach(t => {
-    const c = t.charAt(0).toUpperCase() + t.slice(1);
-    document.getElementById("superTab" + c).classList.add("hidden");
-    document.getElementById("tabBtn" + c).classList.remove("active");
-  });
-  const cA = tab.charAt(0).toUpperCase() + tab.slice(1);
-  document.getElementById("superTab" + cA).classList.remove("hidden");
-  document.getElementById("tabBtn" + cA).classList.add("active");
-  if (tab === "monitor") muatDetailSekolahSuper();
-}
-
-function renderSuperadminDashboard() {
-  document.getElementById("linkMasterSheet").href = superState.masterUrl || "#";
-  const c = document.getElementById("listSekolahContainer");
-  const selMon = document.getElementById("superSelectSchoolMonitor");
-  c.innerHTML = "";
-  selMon.innerHTML = "";
-
-  const list = superState.daftarSekolah || [];
-  if (!list.length) {
-    c.innerHTML = '<div class="detail-box">Belum ada sekolah terdaftar. Gunakan formulir di atas untuk menambahkan sekolah pertama.</div>';
-    return;
-  }
-
-  list.forEach(s => {
-    selMon.innerHTML += `<option value="${s.schoolId}">${s.namaSekolah} (${s.schoolId})</option>`;
-    c.innerHTML += `
-      <div class="detail-box" style="background:#fff">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start">
-          <div>
-            <span class="status-chip ${s.status === 'AKTIF' ? 'chip-green' : 'chip-red'}">${s.status}</span>
-            <strong style="font-size:14.5px;margin-left:4px">${s.namaSekolah}</strong>
-            <div style="font-size:11.5px;color:#64748b;margin-top:3px">
-              Folder GitHub: <code>/${s.schoolId}/index.html</code> • Kec. ${s.kecamatan}, Kab. ${s.kabupaten}<br>
-              PIN Admin SD: <strong>${s.pinAdmin}</strong> • Kode Keluar: <strong>${s.kodeKeluar}</strong>
-            </div>
-          </div>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:9px">
-          <button type="button" class="icon-btn green-icon" onclick="unduhHtmlSekolahBersih('${s.schoolId}','${s.namaSekolah}')">⬇ Unduh index.html</button>
-          <button type="button" class="icon-btn grid-icon" onclick="bukaModalKodeGithub('${s.schoolId}','${s.namaSekolah}')">📋 Salin Kode HTML</button>
-          <button type="button" class="icon-btn amber-icon" onclick="isiFormEditSekolah('${s.schoolId}','${s.namaSekolah}','${s.kecamatan}','${s.kabupaten}','${s.pinAdmin}','${s.kodeKeluar}','${s.status}')">✏️ Edit Sekolah</button>
-          <a href="${s.spreadsheetUrl}" target="_blank" class="icon-btn" style="text-decoration:none">📗 Sheets</a>
-          <button type="button" class="icon-btn lock-icon" onclick="hapusSekolahBtn('${s.schoolId}','${s.namaSekolah}')">🗑 Hapus</button>
-        </div>
-      </div>
-    `;
-  });
-}
-
-function isiFormEditSekolah(id, nama, kec, kab, pinAdm, kodeKel, status) {
-  document.getElementById("sekOldId").value = id;
-  document.getElementById("sekInputId").value = id;
-  document.getElementById("sekInputNama").value = nama;
-  document.getElementById("sekInputKec").value = kec;
-  document.getElementById("sekInputKab").value = kab;
-  document.getElementById("sekInputPinAdmin").value = pinAdm;
-  document.getElementById("sekInputKodeKeluar").value = kodeKel;
-  document.getElementById("sekInputStatus").value = status;
-  document.getElementById("btnBatalEditSekolah").classList.remove("hidden");
-  document.getElementById("btnSimpanSekolah").textContent = "💾 Simpan Perubahan Sekolah";
-  document.getElementById("sekInputId").scrollIntoView({ behavior: "smooth" });
-}
-
-function resetFormSekolah() {
-  document.getElementById("sekOldId").value = "";
-  document.getElementById("sekInputId").value = "";
-  document.getElementById("sekInputNama").value = "";
-  document.getElementById("sekInputKec").value = "Bumiayu";
-  document.getElementById("sekInputKab").value = "Brebes";
-  document.getElementById("sekInputPinAdmin").value = "170845";
-  document.getElementById("sekInputKodeKeluar").value = "80808";
-  document.getElementById("sekInputStatus").value = "AKTIF";
-  document.getElementById("btnBatalEditSekolah").classList.add("hidden");
-  document.getElementById("btnSimpanSekolah").textContent = "🏫 Simpan & Buat Database Sekolah";
-}
-
-async function simpanProfilSekolahBtn() {
-  const btn = document.getElementById("btnSimpanSekolah");
-  btn.disabled = true; btn.textContent = "Memproses...";
-  const res = await callApi("simpanProfilSekolah", {
-    pin: superPinCache,
-    payload: {
-      oldSchoolId: document.getElementById("sekOldId").value.trim(),
-      schoolId: document.getElementById("sekInputId").value.trim().toLowerCase(),
-      namaSekolah: document.getElementById("sekInputNama").value.trim(),
-      kecamatan: document.getElementById("sekInputKec").value.trim(),
-      kabupaten: document.getElementById("sekInputKab").value.trim(),
-      pinAdmin: document.getElementById("sekInputPinAdmin").value.trim(),
-      kodeKeluar: document.getElementById("sekInputKodeKeluar").value.trim(),
-      status: document.getElementById("sekInputStatus").value
-    }
-  });
-  btn.disabled = false;
-  alert(res.pesan);
-  if (res.ok) { resetFormSekolah(); refreshSuperadmin(); }
-}
-
-async function hapusSekolahBtn(schoolId, namaSekolah) {
-  if (!confirm(`Hapus "${namaSekolah}" (${schoolId}) dari daftar sekolah SAGAS CBT?`)) return;
-  const hapusDrive = confirm(`Apakah file Google Sheets milik "${namaSekolah}" juga ingin dipindahkan ke Sampah Google Drive?\n\nKlik OK untuk memindahkan ke Sampah Drive, atau Batal untuk menyimpan file Sheets-nya.`);
-  const res = await callApi("hapusProfilSekolah", {
-    pin: superPinCache,
-    schoolIdTarget: schoolId,
-    hapusFileDrive: hapusDrive
-  });
-  alert(res.pesan);
-  if (res.ok) refreshSuperadmin();
-}
-
-async function muatDetailSekolahSuper() {
-  const sId = document.getElementById("superSelectSchoolMonitor").value;
-  const box = document.getElementById("superMonitorSummary");
-  if (!sId) return;
-  box.innerHTML = '<div class="detail-box">Memuat statistik sekolah...</div>';
-  const res = await callApi("loginPanelDenganPin", { pin: superPinCache, schoolId: sId });
-  if (!res.ok) return;
-  box.innerHTML = `
-    <div class="detail-box" style="background:#eff6ff;border-color:#93c5fd">
-      <strong>${res.sekolahAktif.namaSekolah}</strong> (<code>/${sId}/</code>)<br>
-      Rombel: <strong>${res.rombelList.length}</strong> • Siswa: <strong>${res.siswaList.length}</strong> • Paket Soal: <strong>${res.paketList.length}</strong> • Nilai Masuk: <strong>${res.nilaiList.length}</strong>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Peran / Kelas</th><th>Nama Guru / Admin</th><th>PIN Akses</th></tr></thead>
-        <tbody>${res.akunList.map(a => `<tr><td>${a.role === 'ADMIN_SEKOLAH' ? 'Admin Sekolah' : 'Guru Kelas ' + a.tingkat}</td><td>${a.namaGuru}</td><td><strong>${a.pin}</strong></td></tr>`).join("")}</tbody>
-      </table>
-    </div>
-  `;
-}
-
-async function simpanPinSuperBaru() {
-  const baru = document.getElementById("inputPinSuperBaru").value.trim();
-  const res = await callApi("ubahPinSuperadmin", { pinLama: superPinCache, pinBaru: baru });
-  alert(res.pesan);
-  if (res.ok) { superPinCache = res.pinBaru; document.getElementById("inputPinSuperBaru").value = ""; }
-}
-
-// ==================== GENERATOR FILE INDEX.HTML BERSIH PER SEKOLAH ====================
-function buildCleanSchoolHtml(schoolId, namaSekolah) {
-  return `<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-  <title>SAGAS CBT • ${namaSekolah}</title>
+  <title>SAGAS CBT • SD Negeri Pruwatan 02</title>
   <meta name="theme-color" content="#0f172a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -600,7 +158,7 @@ function buildCleanSchoolHtml(schoolId, namaSekolah) {
           <div class="brand-sub">Sistem Asesmen di Gugus H. Agus Salim<br>Platform Ujian Digital Terpadu Sekbin VI Kec. Bumiayu</div>
         </div>
       </div>
-      <div class="school-pill" id="lblHeaderSekolah">${namaSekolah}</div>
+      <div class="school-pill" id="lblHeaderSekolah">SD Negeri Pruwatan 02</div>
     </div>
 
     <div class="card">
@@ -684,7 +242,7 @@ function buildCleanSchoolHtml(schoolId, namaSekolah) {
     <div class="school-header" style="padding:14px">
       <div class="school-pill" id="adminRoleBadge" style="margin-bottom:6px">PANEL GURU</div>
       <h1 style="font-size:17px;color:#fff;margin:0" id="adminHeaderName">Monitoring Asesmen</h1>
-      <div class="brand-sub" id="adminHeaderSub">${namaSekolah}</div>
+      <div class="brand-sub" id="adminHeaderSub">SD Negeri Pruwatan 02</div>
     </div>
 
     <div class="no-print" style="display:flex;gap:8px;margin-bottom:12px">
@@ -932,7 +490,7 @@ function buildCleanSchoolHtml(schoolId, namaSekolah) {
 </div></div>
 
 <div id="modalLoginAdmin" class="modal-backdrop hidden"><div class="modal-box">
-  <h3 class="modal-title">🔐 Masuk Panel ${namaSekolah}</h3>
+  <h3 class="modal-title">🔐 Masuk Panel SD Negeri Pruwatan 02</h3>
   <p class="modal-desc">Masukkan <strong>Kode Guru (Kelas 1–6)</strong> atau <strong>Kode Admin Sekolah</strong>.</p>
   <input type="password" id="adminPinInput" class="token-input" inputmode="numeric" placeholder="••••••" onkeydown="if(event.key==='Enter')prosesLoginAdmin()">
   <div class="modal-actions"><button type="button" class="btn-secondary" onclick="tutupModal('modalLoginAdmin')">Batal</button><button type="button" class="btn-primary" id="btnLoginAdmin" onclick="prosesLoginAdmin()">Masuk</button></div>
@@ -961,8 +519,8 @@ function buildCleanSchoolHtml(schoolId, namaSekolah) {
 </div></div>
 
 <script>
-const API_URL = "${API_URL}";
-const FIXED_SCHOOL_ID = "${schoolId}";
+const API_URL = "https://script.google.com/macros/s/AKfycbzXLTEXCPGr3L0e44QVFTlZaxEJ-sR3dhjFHJGT9z_Lk62foH_8i-tPmEO1Wi5_wNo6/exec";
+const FIXED_SCHOOL_ID = "sdnpruwatan02";
 let currentSchoolId = FIXED_SCHOOL_ID;
 
 async function callApi(action, payload = {}) {
@@ -1001,7 +559,7 @@ async function callApi(action, payload = {}) {
   document.getElementById("appleTouchIcon").href = png;
   document.getElementById("favIcon").href = png;
   document.getElementById("logoAgusSalimSlot").innerHTML = '<img src="' + png + '" alt="SAGAS CBT">';
-  const manifest = { name: "SAGAS CBT • ${namaSekolah}", short_name: "SAGAS CBT", start_url: window.location.href, display: "standalone", background_color: "#0f172a", theme_color: "#0f172a", icons: [{ src: png, sizes: "512x512", type: "image/png" }] };
+  const manifest = { name: "SAGAS CBT • SD Negeri Pruwatan 02", short_name: "SAGAS CBT", start_url: window.location.href, display: "standalone", background_color: "#0f172a", theme_color: "#0f172a", icons: [{ src: png, sizes: "512x512", type: "image/png" }] };
   document.getElementById("webManifest").href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
 })();
 
@@ -1185,7 +743,7 @@ function verifikasiKodeTutup() {
 function renderSoal(idx) {
   currentIdx = idx; const total = activeSoalList.length, item = activeSoalList[idx], sudah = userAnswers[idx] !== null;
   let html = '<div class="q-header"><span class="q-pill">Soal ' + (idx + 1) + ' dari ' + total + '</span><span class="q-status ' + (sudah ? 'answered' : 'unanswered') + '">' + (sudah ? '✔ Sudah Dijawab' : '✖ Belum Dijawab') + '</span></div><div class="q-text">' + item.q + '</div>';
-  if (item.img) html += '<div class="q-img-wrap"><img src="' + item.img + '" onerror="this.parentElement.style.display=\\'none\\'"></div>';
+  if (item.img) html += '<div class="q-img-wrap"><img src="' + item.img + '" onerror="this.parentElement.style.display=\'none\'"></div>';
   item.opts.forEach((opt, j) => {
     html += '<button type="button" class="option-btn ' + (userAnswers[idx] === j ? 'selected' : '') + '" onclick="pilihJawaban(' + j + ')"><span class="option-letter">' + huruf[j] + '</span><span>' + opt + '</span></button>';
   });
@@ -1358,7 +916,7 @@ function renderAdminProgres() {
     else {
       if (mt.some(x => x.status.startsWith('SELESAI'))) sl++; else m++;
       const stH = mt.map(x => '<div><span class="status-chip ' + (x.status.startsWith('SELESAI') ? 'chip-green' : 'chip-blue') + '">[' + x.token + '] ' + x.status + '</span>' + (x.pelanggaran > 0 ? ' <span class="status-chip chip-red">⚠ ' + x.pelanggaran + 'x</span>' : '') + '</div>').join('');
-      const akH = mt.map(x => '<button type="button" class="icon-btn lock-icon" style="padding:3px 6px;font-size:10px" onclick="resetUjianSiswa(' + x.rowIndex + ',\\'' + s.nama + '\\',\\'' + x.token + '\\')">Reset ' + x.token + '</button>').join('<br>');
+      const akH = mt.map(x => '<button type="button" class="icon-btn lock-icon" style="padding:3px 6px;font-size:10px" onclick="resetUjianSiswa(' + x.rowIndex + ',\'' + s.nama + '\',\'' + x.token + '\')">Reset ' + x.token + '</button>').join('<br>');
       tbody.innerHTML += '<tr><td><strong>' + nR + '</strong></td><td>' + s.absen + '</td><td>' + s.nama + '</td><td>' + stH + '</td><td>' + akH + '</td></tr>';
     }
   });
@@ -1400,7 +958,7 @@ function unduhCsvLeger() {
   if (!lastLegerComputed) return; const l = lastLegerComputed.leger, sek = lastLegerComputed.sekolah;
   const rows = [['LEGER NILAI - ' + sek.namaSekolah], ['Rombel: ' + l.namaRombel, 'Jenis: ' + l.jenisAsesmen, 'KKTP: ' + l.kktp], [], ['Absen', 'Nama Siswa', ...l.mapelColumns, 'Jumlah', 'Rata-Rata', 'Peringkat', 'Tuntas']];
   l.rows.forEach(r => rows.push([r.absen, r.nama, ...l.mapelColumns.map(m => r.nilaiPerMapel[m] ?? '-'), r.jumlahNilai, r.rataRata, r.peringkat, r.tuntasCount + '/' + l.mapelColumns.length]));
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\\uFEFF' + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(';')).join('\\r\\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'Leger_' + l.namaRombel + '.csv'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'Leger_' + l.namaRombel + '.csv'; a.click();
 }
 async function simpanLegerKeSheets() {
   const b = document.getElementById('btnSimpanLegerSheet'); b.disabled = true; b.textContent = 'Menyimpan...';
@@ -1487,7 +1045,7 @@ function unduhCsvAnalisis() {
   if (!lastAnalisisComputed) return; const d = lastAnalisisComputed;
   const rows = [['ANALISIS NILAI AKHIR - SAGAS CBT'], ['Rombel: ' + d.namaRombel, 'Utama: ' + d.tokenUtama, 'Remidi: ' + d.tokenRemidi, 'KKTP: ' + d.kktp], [], ['Absen', 'Nama Siswa', 'Nilai Asli', 'Nilai Remidi', 'Nilai Akhir', 'Keterangan']];
   d.hasilSiswa.forEach(h => rows.push([h.absen, h.nama, h.skorAsli ?? '-', h.skorRemidi ?? '-', h.skorAkhir ?? '-', h.statusLabel]));
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\\uFEFF' + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(';')).join('\\r\\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'Analisis_' + d.namaRombel + '_' + d.tokenUtama + '.csv'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'Analisis_' + d.namaRombel + '_' + d.tokenUtama + '.csv'; a.click();
 }
 async function simpanAnalisisKeGoogleSheets() {
   if (!lastAnalisisComputed) return; const b = document.getElementById('btnSimpanAnalisisSheet'); b.disabled = true;
@@ -1501,7 +1059,7 @@ function renderDaftarPaketSoal() {
   if (!list.length) { c.innerHTML = '<div class="detail-box">Belum ada paket soal.</div>'; return; }
   list.forEach(p => {
     const idx = adminState.paketList.indexOf(p), akt = p.status === 'AKTIF';
-    c.innerHTML += '<div class="detail-box" style="background:#fff"><div><span class="status-chip chip-blue">Kelas ' + p.tingkat + '</span> <span class="status-chip ' + (akt ? 'chip-green' : 'chip-red') + '">' + p.status + '</span> <strong>Token: ' + p.token + '</strong><div style="font-weight:700;margin-top:4px">' + p.namaPaket + '</div><div style="font-size:11.5px;color:#64748b">' + p.jenisAsesmen + ' • <strong>' + p.mapel + '</strong> • ' + p.jumlahSoal + ' Soal</div></div><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px"><button type="button" class="icon-btn grid-icon" onclick="bukaEditorPaket(' + idx + ')">✏️ Edit</button><button type="button" class="icon-btn amber-icon" onclick="duplikasiPaket(' + idx + ')">📋 Duplikasi (Remidi)</button><button type="button" class="icon-btn green-icon" onclick="unduhPaketCsv(' + idx + ')">⬇ Unduh CSV</button><button type="button" class="icon-btn" onclick="ubahStatusToken(' + p.rowIndex + ',\\'' + (akt ? 'NONAKTIF' : 'AKTIF') + '\\')">' + (akt ? '⏸ Nonaktif' : '▶ Aktif') + '</button><button type="button" class="icon-btn lock-icon" onclick="konfirmasiHapusPaket(' + p.rowIndex + ',\\'' + p.token + '\\')">🗑 Hapus</button></div></div>';
+    c.innerHTML += '<div class="detail-box" style="background:#fff"><div><span class="status-chip chip-blue">Kelas ' + p.tingkat + '</span> <span class="status-chip ' + (akt ? 'chip-green' : 'chip-red') + '">' + p.status + '</span> <strong>Token: ' + p.token + '</strong><div style="font-weight:700;margin-top:4px">' + p.namaPaket + '</div><div style="font-size:11.5px;color:#64748b">' + p.jenisAsesmen + ' • <strong>' + p.mapel + '</strong> • ' + p.jumlahSoal + ' Soal</div></div><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px"><button type="button" class="icon-btn grid-icon" onclick="bukaEditorPaket(' + idx + ')">✏️ Edit</button><button type="button" class="icon-btn amber-icon" onclick="duplikasiPaket(' + idx + ')">📋 Duplikasi (Remidi)</button><button type="button" class="icon-btn green-icon" onclick="unduhPaketCsv(' + idx + ')">⬇ Unduh CSV</button><button type="button" class="icon-btn" onclick="ubahStatusToken(' + p.rowIndex + ',\'' + (akt ? 'NONAKTIF' : 'AKTIF') + '\')">' + (akt ? '⏸ Nonaktif' : '▶ Aktif') + '</button><button type="button" class="icon-btn lock-icon" onclick="konfirmasiHapusPaket(' + p.rowIndex + ',\'' + p.token + '\')">🗑 Hapus</button></div></div>';
   });
 }
 async function konfirmasiHapusPaket(rowIndex, tok) { if (!confirm('Hapus paket soal "' + tok + '"?')) return; const r = await callApi('hapusPaketSoal', { pin: adminPinCache, rowIndex }); alert(r.pesan); refreshAdminData(); }
@@ -1517,7 +1075,7 @@ function isiDropdownReferensiPaket(selJ, selM, selR) {
   if (selJ) jEl.value = selJ;
   const mEl = document.getElementById('editMapelDasar'); mEl.innerHTML = '';
   (adminState.mapelList || []).forEach(m => mEl.innerHTML += '<option value="' + m.nama + '">' + m.nama + '</option>');
-  if (selM) { const b = String(selM).replace(/\\s+[1-6]$/, '').trim(); if (Array.from(mEl.options).some(o => o.value === b)) mEl.value = b; }
+  if (selM) { const b = String(selM).replace(/\s+[1-6]$/, '').trim(); if (Array.from(mEl.options).some(o => o.value === b)) mEl.value = b; }
   updatePreviewMapelKelas();
 }
 function onEditorTingkatChange() { isiDropdownReferensiPaket(document.getElementById('editJenisAsesmen').value, document.getElementById('editMapelDasar').value, null); }
@@ -1575,7 +1133,7 @@ function parseCsvMultiLine(text, d) {
     const ch = text[i], nx = text[i + 1];
     if (ch === '"') { if (inQ && nx === '"') { cur += '"'; i++; } else inQ = !inQ; }
     else if (ch === d && !inQ) { row.push(cur.trim()); cur = ''; }
-    else if ((ch === '\\r' || ch === '\\n') && !inQ) { if (ch === '\\r' && nx === '\\n') i++; row.push(cur.trim()); if (row.some(c => c)) rows.push(row); row = []; cur = ''; }
+    else if ((ch === '\r' || ch === '\n') && !inQ) { if (ch === '\r' && nx === '\n') i++; row.push(cur.trim()); if (row.some(c => c)) rows.push(row); row = []; cur = ''; }
     else cur += ch;
   }
   if (cur || row.length) { row.push(cur.trim()); if (row.some(c => c)) rows.push(row); }
@@ -1583,17 +1141,17 @@ function parseCsvMultiLine(text, d) {
 }
 function unduhTemplateCsv() {
   const rows = [['Pertanyaan', 'Pilihan A', 'Pilihan B', 'Pilihan C', 'Pilihan D', 'Kunci (A/B/C/D)', 'Link Gambar'], ['Hasil dari 15 + 20 adalah...', '25', '30', '35', '40', 'C', '']];
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\\uFEFF' + rows.map(r => r.map(c => '"' + c + '"').join(';')).join('\\r\\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'Template_Soal_SAGAS_CBT.csv'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.map(c => '"' + c + '"').join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'Template_Soal_SAGAS_CBT.csv'; a.click();
 }
 function unduhPaketCsv(idx) {
   const p = adminState.paketList[idx], rows = [['Pertanyaan', 'Pilihan A', 'Pilihan B', 'Pilihan C', 'Pilihan D', 'Kunci (A/B/C/D)', 'Link Gambar']];
   p.soal.forEach(s => rows.push([s.q, s.opts[0], s.opts[1], s.opts[2], s.opts[3], huruf[s.ans] || 'A', s.img || '']));
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\\uFEFF' + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(';')).join('\\r\\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'Soal_' + p.token + '.csv'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'Soal_' + p.token + '.csv'; a.click();
 }
 function handleUploadTemplate(ev) {
   const f = ev.target.files[0]; if (!f) return; const r = new FileReader();
   r.onload = e => {
-    const raw = e.target.result.replace(/^\\uFEFF/, '').trim(), d = raw.includes(';') ? ';' : (raw.includes('\\t') ? '\\t' : ',');
+    const raw = e.target.result.replace(/^\uFEFF/, '').trim(), d = raw.includes(';') ? ';' : (raw.includes('\t') ? '\t' : ',');
     const out = []; parseCsvMultiLine(raw, d).forEach((c, i) => { if (c.length < 6 || (i === 0 && c[0].toLowerCase().includes('pertanyaan'))) return; out.push({ q: c[0], opts: [c[1], c[2], c[3], c[4]], ans: Math.max(0, huruf.indexOf(String(c[5]).trim().toUpperCase())), img: c[6] || '' }); });
     ev.target.value = ''; if (!out.length) { alert('Format tidak terbaca.'); return; }
     editorSoalTemp = out; renderEditorSoalList(); alert('Berhasil mengimpor ' + out.length + ' soal!');
@@ -1601,12 +1159,12 @@ function handleUploadTemplate(ev) {
 }
 function unduhTemplateKisiCsv() {
   const rows = [['No_Soal', 'TP', 'Materi', 'Indikator_Soal', 'Level', 'Kunci'], ['1', 'Operasi hitung', 'Penjumlahan', 'Menentukan hasil penjumlahan bilangan cacah', 'L1', 'C']];
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\\uFEFF' + rows.map(r => r.map(c => '"' + c + '"').join(';')).join('\\r\\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'Template_Kisi_Kisi_SAGAS_CBT.csv'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.map(c => '"' + c + '"').join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'Template_Kisi_Kisi_SAGAS_CBT.csv'; a.click();
 }
 function handleUploadKisiCsv(ev) {
   const f = ev.target.files[0]; if (!f) return; const r = new FileReader();
   r.onload = e => {
-    const raw = e.target.result.replace(/^\\uFEFF/, '').trim(), list = [];
+    const raw = e.target.result.replace(/^\uFEFF/, '').trim(), list = [];
     parseCsvMultiLine(raw, raw.includes(';') ? ';' : ',').forEach((c, i) => { if ((i === 0 && c[0].toLowerCase().includes('no')) || c.length < 4) return; list.push({ no: Number(c[0]) || i, tp: c[1], materi: c[2], indikator: c[3], level: c[4] || 'L1', kunci: c[5] || '' }); });
     ev.target.value = ''; editorKisiTemp = list; renderPreviewKisi(); alert('Berhasil mengimpor ' + list.length + ' kisi-kisi!');
   }; r.readAsText(f);
@@ -1648,8 +1206,8 @@ async function prosesBuatRombel() {
 async function konfirmasiHapusRombel() { if (!confirm('Hapus rombel beserta siswanya?')) return; const r = await callApi('hapusRombel', { pin: adminPinCache, idRombelTarget: document.getElementById('selectKelolaRombel').value }); alert(r.pesan); if (r.ok) refreshAdminData(); }
 function bukaModalPasteSiswa() { document.getElementById('textareaPasteSiswa').value = ''; document.getElementById('modalPasteSiswa').classList.remove('hidden'); }
 function prosesPasteSiswa() {
-  const lines = document.getElementById('textareaPasteSiswa').value.split(/\\r?\\n/).map(l => l.trim()).filter(Boolean);
-  siswaTempList = lines.map((l, i) => ({ absen: i + 1, nama: l.replace(/^\\d+[\\.\\)\\-\\s]+/, '').trim() })); tutupModal('modalPasteSiswa'); renderListInputSiswa();
+  const lines = document.getElementById('textareaPasteSiswa').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  siswaTempList = lines.map((l, i) => ({ absen: i + 1, nama: l.replace(/^\d+[\.\)\-\s]+/, '').trim() })); tutupModal('modalPasteSiswa'); renderListInputSiswa();
 }
 async function simpanSiswaKeServer() {
   const b = document.getElementById('btnSimpanSiswa'); b.disabled = true;
@@ -1667,7 +1225,7 @@ async function muatPesanForum() {
   const box = document.getElementById('forumChatBox');
   box.innerHTML = !res.messages.length ? '<div style="text-align:center;color:#64748b;margin:auto">Belum ada diskusi di Forum Kelas ' + tgk + '.</div>' : res.messages.map(m => {
     const mine = m.namaGuru === adminState.akun.namaGuru && m.schoolId === currentSchoolId;
-    const att = m.lampiranPaket ? '<div class="chat-attachment"><strong>📦 ' + m.lampiranPaket.judulPaket + '</strong> (' + m.lampiranPaket.jumlahSoal + ' soal)<br><button type="button" class="icon-btn grid-icon" style="margin-top:4px" onclick="bukaModalSalinForum(\\'' + m.lampiranPaket.idShare + '\\',\\'' + m.lampiranPaket.judulPaket + '\\')">📥 Salin Soal</button></div>' : '';
+    const att = m.lampiranPaket ? '<div class="chat-attachment"><strong>📦 ' + m.lampiranPaket.judulPaket + '</strong> (' + m.lampiranPaket.jumlahSoal + ' soal)<br><button type="button" class="icon-btn grid-icon" style="margin-top:4px" onclick="bukaModalSalinForum(\'' + m.lampiranPaket.idShare + '\',\'' + m.lampiranPaket.judulPaket + '\')">📥 Salin Soal</button></div>' : '';
     return '<div class="chat-bubble ' + (mine ? 'mine' : '') + '"><div class="chat-meta"><span>' + m.namaGuru + ' (' + m.namaSekolah + ')</span><span>' + m.waktu + '</span></div><div class="chat-text">' + m.isiPesan + '</div>' + att + '</div>';
   }).join('');
   box.scrollTop = box.scrollHeight;
@@ -1700,7 +1258,7 @@ function renderPengaturanSekolahDanAkun() {
   }
   const c = document.getElementById('listAkunContainer'); c.innerHTML = '';
   adminState.akunList.forEach(a => {
-    c.innerHTML += '<div class="detail-box" style="background:#fff"><span class="status-chip ' + (a.role === 'ADMIN_SEKOLAH' ? 'chip-red' : 'chip-blue') + '">' + (a.role === 'ADMIN_SEKOLAH' ? 'ADMIN SEKOLAH' : 'GURU KELAS ' + a.tingkat) + '</span><div style="display:grid;grid-template-columns:1.3fr 1fr;gap:6px;margin-top:6px"><input type="text" id="akNama_' + a.rowIndex + '" value="' + a.namaGuru + '" style="margin:0;padding:7px"><input type="text" id="akPin_' + a.rowIndex + '" value="' + a.pin + '" style="margin:0;padding:7px;text-align:center;font-weight:800"></div><input type="text" id="akNip_' + a.rowIndex + '" value="' + (a.nipGuru || '') + '" placeholder="NIP Guru" style="margin:6px 0;padding:7px"><button type="button" class="btn-primary" style="padding:8px;font-size:12.5px" onclick="simpanAkunBtn(' + a.rowIndex + ',\\'' + a.tingkat + '\\')">💾 Simpan Akun</button></div>';
+    c.innerHTML += '<div class="detail-box" style="background:#fff"><span class="status-chip ' + (a.role === 'ADMIN_SEKOLAH' ? 'chip-red' : 'chip-blue') + '">' + (a.role === 'ADMIN_SEKOLAH' ? 'ADMIN SEKOLAH' : 'GURU KELAS ' + a.tingkat) + '</span><div style="display:grid;grid-template-columns:1.3fr 1fr;gap:6px;margin-top:6px"><input type="text" id="akNama_' + a.rowIndex + '" value="' + a.namaGuru + '" style="margin:0;padding:7px"><input type="text" id="akPin_' + a.rowIndex + '" value="' + a.pin + '" style="margin:0;padding:7px;text-align:center;font-weight:800"></div><input type="text" id="akNip_' + a.rowIndex + '" value="' + (a.nipGuru || '') + '" placeholder="NIP Guru" style="margin:6px 0;padding:7px"><button type="button" class="btn-primary" style="padding:8px;font-size:12.5px" onclick="simpanAkunBtn(' + a.rowIndex + ',\'' + a.tingkat + '\')">💾 Simpan Akun</button></div>';
   });
 }
 async function simpanPengaturanSekolahBtn() {
@@ -1717,34 +1275,6 @@ async function tambahAkunGuruPrompt() {
   alert(r.pesan); if (r.ok) refreshAdminData();
 }
 function tutupModal(id) { document.getElementById(id).classList.add('hidden'); }
-<\/script>
-</body>
-</html>`;
-}
-
-function unduhHtmlSekolahBersih(schoolId, namaSekolah) {
-  const htmlCode = buildCleanSchoolHtml(schoolId, namaSekolah);
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([htmlCode], { type: "text/html;charset=utf-8;" }));
-  a.download = "index.html";
-  a.click();
-  alert(`File index.html bersih untuk ${namaSekolah} berhasil diunduh!\n\nTimpa file "${schoolId}/index.html" di repositori GitHub Anda dengan file ini.`);
-}
-
-function bukaModalKodeGithub(schoolId, namaSekolah) {
-  document.getElementById("kodeGithubDesc").innerHTML = `Buka file <code>${schoolId}/index.html</code> di repositori GitHub Anda, hapus seluruh isinya, lalu tempel kode bersih di bawah ini:`;
-  document.getElementById("textareaKodeGithub").value = buildCleanSchoolHtml(schoolId, namaSekolah);
-  document.getElementById("modalKodeGithub").classList.remove("hidden");
-}
-
-function salinTextareaGithub() {
-  const ta = document.getElementById("textareaKodeGithub");
-  ta.select();
-  document.execCommand("copy");
-  alert("Kode index.html sekolah berhasil disalin! Silakan timpa file di GitHub.");
-}
-
-function tutupModal(id) { document.getElementById(id).classList.add("hidden"); }
 </script>
 </body>
 </html>
