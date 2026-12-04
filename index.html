@@ -3,7 +3,449 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-  <title>SAGAS CBT • Sekbin VI Gugus H. Agus Salim Kec. Bumiayu</title>
+  <title>SAGAS CBT • Portal Utama Sekbin VI Gugus H. Agus Salim</title>
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SAGAS CBT">
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180">
+  <link id="favIcon" rel="icon" type="image/png" sizes="512x512">
+  <link id="webManifest" rel="manifest">
+  <style>
+    *{box-sizing:border-box;font-family:'Segoe UI',Roboto,-apple-system,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+    body{background:#eef2f6;color:#0f172a;margin:0;min-height:100vh;display:flex;flex-direction:column}
+    .app-wrap{width:100%;max-width:680px;margin:0 auto;padding:12px 12px 80px;flex:1}
+    .hidden{display:none!important}
+    .school-header{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 65%,#1d4ed8 100%);color:#fff;border-radius:18px;padding:16px;text-align:center;box-shadow:0 8px 20px rgba(15,23,42,.18);margin-bottom:14px;border-bottom:3px solid #f59e0b}
+    .brand-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px;text-align:left}
+    .brand-logo{width:54px;height:54px;border-radius:14px;background:#0f172a;border:2px solid #fbbf24;flex-shrink:0;overflow:hidden}
+    .brand-logo img{width:100%;height:100%;display:block}
+    .brand-titles h1{margin:0;font-size:19px;font-weight:900;letter-spacing:.5px;color:#fbbf24}
+    .brand-sub{font-size:11px;opacity:.92;line-height:1.35;margin-top:2px}
+    .school-pill{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);padding:5px 14px;border-radius:999px;font-size:12px;font-weight:800;margin-top:4px}
+    .card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 12px rgba(15,23,42,.06);border:1px solid #e2e8f0;margin-bottom:14px}
+    label.field-label{display:block;font-weight:700;font-size:12.5px;margin-bottom:5px;color:#1e293b}
+    select,input[type=text],input[type=password],input[type=number],textarea{width:100%;padding:10px 12px;border:2px solid #cbd5e1;border-radius:11px;font-size:14px;background:#fff;color:#0f172a;margin-bottom:10px}
+    select:focus,input:focus,textarea:focus{outline:none;border-color:#2563eb}
+    .token-input{text-transform:uppercase;font-weight:800;letter-spacing:2px;text-align:center;font-size:16px!important}
+    .btn-primary{width:100%;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border:none;padding:12px;border-radius:12px;font-size:14.5px;font-weight:700;cursor:pointer}
+    .btn-primary:disabled{background:#94a3b8;cursor:not-allowed}
+    .btn-secondary{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;padding:11px;border-radius:10px;font-weight:700;font-size:13.5px;cursor:pointer}
+    .btn-danger{background:#dc2626;color:#fff;border:none;padding:11px;border-radius:10px;font-weight:700;font-size:13.5px;cursor:pointer}
+    .icon-btn{border:1.5px solid #cbd5e1;background:#f8fafc;color:#1e293b;border-radius:10px;padding:6px 10px;font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+    .icon-btn.grid-icon{background:#eff6ff;border-color:#93c5fd;color:#1d4ed8}
+    .icon-btn.green-icon{background:#f0fdf4;border-color:#86efac;color:#15803d}
+    .icon-btn.amber-icon{background:#fffbeb;border-color:#fcd34d;color:#92400e}
+    .icon-btn.lock-icon{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+    .school-link-card{display:flex;justify-content:space-between;align-items:center;padding:12px;border:1.5px solid #e2e8f0;border-radius:12px;margin-bottom:8px;text-decoration:none;color:#0f172a;background:#f8fafc}
+    .school-link-card:hover{border-color:#2563eb;background:#eff6ff}
+    .dev-footer{text-align:center;font-size:11.5px;color:#475569;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:11px;line-height:1.5}
+    .dev-footer strong{color:#0f172a;display:block;font-size:12px}
+    .admin-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+    .tab-btn{padding:9px 11px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;font-size:11.5px;font-weight:700;color:#475569;cursor:pointer;white-space:nowrap;flex-shrink:0}
+    .tab-btn.active{background:#1e3a8a;border-color:#1e3a8a;color:#fff}
+    .detail-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;font-size:12.5px;margin-bottom:10px;line-height:1.5}
+    .status-chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700}
+    .chip-green{background:#dcfce7;color:#15803d}.chip-red{background:#fee2e2;color:#b91c1c}.chip-blue{background:#dbeafe;color:#1d4ed8}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.78);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:14px;z-index:100}
+    .modal-box{background:#fff;width:100%;max-width:480px;border-radius:18px;padding:18px;max-height:90vh;overflow-y:auto}
+    .modal-title{font-size:16.5px;font-weight:800;margin:0 0 8px}
+    .modal-desc{font-size:13.5px;color:#475569;line-height:1.5;margin:0 0 12px}
+    .modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:12px}
+    th,td{padding:8px 6px;border-bottom:1px solid #e2e8f0;text-align:left}
+    th{background:#f1f5f9;font-weight:700}
+  </style>
+</head>
+<body>
+<div class="app-wrap">
+
+  <!-- 1. PORTAL UTAMA GUGUS (PUBLIK) -->
+  <div id="portalScreen">
+    <div class="school-header">
+      <div class="brand-row">
+        <div class="brand-logo" id="logoAgusSalimSlot"></div>
+        <div class="brand-titles">
+          <h1>SAGAS CBT</h1>
+          <div class="brand-sub">Sistem Asesmen di Gugus H. Agus Salim<br>Platform Ujian Digital Terpadu Sekbin VI Kec. Bumiayu</div>
+        </div>
+      </div>
+      <div class="school-pill">PORTAL UTAMA GUGUS H. AGUS SALIM</div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <strong style="font-size:14.5px">🏫 Pilih Sekolah Peserta Asesmen:</strong>
+        <button type="button" class="icon-btn" onclick="muatPortalSekolah()" style="padding:4px 8px;font-size:11px">🔄 Segarkan</button>
+      </div>
+      <div id="portalSchoolList">
+        <div class="detail-box">Memuat daftar sekolah terdaftar...</div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:12px">
+      <button class="btn-primary" onclick="bukaModalSuperadmin()">🔐 Masuk Panel Superadmin Pengembang</button>
+    </div>
+
+    <div class="dev-footer">
+      <strong>Pengembang: Arif Setiawan, M.Pd.</strong>
+      NIP 199301242024211008 • Sekbin VI Gugus H. Agus Salim Kec. Bumiayu
+    </div>
+  </div>
+
+  <!-- 2. DASHBOARD SUPERADMIN -->
+  <div id="superadminScreen" class="hidden">
+    <div class="school-header" style="padding:14px">
+      <div class="school-pill" style="margin-bottom:6px">SUPERADMIN PENGEMBANG • GUGUS H. AGUS SALIM</div>
+      <h1 style="font-size:17px;color:#fff;margin:0">Arif Setiawan, M.Pd.</h1>
+      <div class="brand-sub">Kendali Penuh Sekolah, Database & Generator GitHub</div>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <button class="btn-secondary" style="flex:1" onclick="keluarSuperadmin()">← Keluar Superadmin</button>
+      <button class="btn-primary" style="flex:1;padding:10px" onclick="refreshSuperadmin()">🔄 Segarkan Data</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="tab-btn active" id="tabBtnSekolah" onclick="pilihTabSuper('sekolah')">🏫 Kelola Sekolah & Generator HTML</button>
+      <button class="tab-btn" id="tabBtnMonitor" onclick="pilihTabSuper('monitor')">📊 Pantau Data Sekolah</button>
+      <button class="tab-btn" id="tabBtnKeamanan" onclick="pilihTabSuper('keamanan')">🔐 Keamanan Superadmin</button>
+    </div>
+
+    <!-- TAB 1: KELOLA SEKOLAH -->
+    <div id="superTabSekolah" class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong style="font-size:15px">🏫 Tambah / Edit Sekolah Gugus</strong>
+        <a id="linkMasterSheet" href="#" target="_blank" style="font-size:11.5px;font-weight:700;color:#1d4ed8;text-decoration:none;background:#dbeafe;padding:5px 9px;border-radius:8px">📘 Master Sheets</a>
+      </div>
+
+      <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:12px;margin-bottom:14px">
+        <input type="hidden" id="sekOldId" value="">
+        <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:8px">
+          <div><label class="field-label">ID Folder GitHub (huruf kecil) *</label><input type="text" id="sekInputId" placeholder="sdnkaliwadas01" style="padding:8px;text-transform:lowercase"></div>
+          <div><label class="field-label">Nama Sekolah *</label><input type="text" id="sekInputNama" placeholder="SDN Kaliwadas 01" style="padding:8px"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div><label class="field-label">Kecamatan</label><input type="text" id="sekInputKec" value="Bumiayu" style="padding:8px"></div>
+          <div><label class="field-label">Kabupaten</label><input type="text" id="sekInputKab" value="Brebes" style="padding:8px"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
+          <div><label class="field-label">PIN Admin SD</label><input type="text" id="sekInputPinAdmin" value="170845" style="padding:8px;text-align:center;font-weight:700"></div>
+          <div><label class="field-label">Kode Keluar</label><input type="text" id="sekInputKodeKeluar" value="80808" style="padding:8px;text-align:center;font-weight:700"></div>
+          <div><label class="field-label">Status</label><select id="sekInputStatus" style="padding:8px"><option value="AKTIF">AKTIF</option><option value="NONAKTIF">NONAKTIF</option></select></div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn-secondary hidden" id="btnBatalEditSekolah" onclick="resetFormSekolah()">Batal Edit</button>
+          <button type="button" class="btn-primary" id="btnSimpanSekolah" onclick="simpanProfilSekolahBtn()">🏫 Simpan & Buat Database Sekolah</button>
+        </div>
+      </div>
+
+      <strong style="font-size:14px;display:block;margin-bottom:8px">Daftar Sekolah Terdaftar:</strong>
+      <div id="listSekolahContainer"></div>
+    </div>
+
+    <!-- TAB 2: PANTAU DATA SEKOLAH -->
+    <div id="superTabMonitor" class="card hidden">
+      <label class="field-label">Pilih Sekolah untuk Dipantau:</label>
+      <select id="superSelectSchoolMonitor" onchange="muatDetailSekolahSuper()" style="padding:9px"></select>
+      <div id="superMonitorSummary"></div>
+    </div>
+
+    <!-- TAB 3: KEAMANAN -->
+    <div id="superTabKeamanan" class="card hidden">
+      <strong style="font-size:14.5px;display:block;margin-bottom:6px;color:#b91c1c">🔐 Ubah PIN Superadmin (Portal Utama)</strong>
+      <p style="font-size:12px;color:#64748b;margin-top:0">PIN ini hanya dapat digunakan pada portal utama <code>https://sagascbtbmy.github.io/</code>.</p>
+      <input type="text" id="inputPinSuperBaru" class="token-input" placeholder="PIN Superadmin baru">
+      <button type="button" class="btn-danger" style="width:100%" onclick="simpanPinSuperBaru()">Simpan PIN Superadmin Baru</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL LOGIN SUPERADMIN -->
+<div id="modalLoginSuper" class="modal-backdrop hidden"><div class="modal-box">
+  <h3 class="modal-title">🔐 Login Superadmin Gugus</h3>
+  <p class="modal-desc">Masukkan Kode Akses Superadmin (hanya berlaku di Portal Utama).</p>
+  <input type="password" id="superPinInput" class="token-input" inputmode="numeric" placeholder="•••••" onkeydown="if(event.key==='Enter')prosesLoginSuperadmin()">
+  <div class="modal-actions">
+    <button type="button" class="btn-secondary" onclick="tutupModal('modalLoginSuper')">Batal</button>
+    <button type="button" class="btn-primary" id="btnLoginSuper" onclick="prosesLoginSuperadmin()">Masuk</button>
+  </div>
+</div></div>
+
+<!-- MODAL SALIN KODE INDEX.HTML SEKOLAH -->
+<div id="modalKodeGithub" class="modal-backdrop hidden"><div class="modal-box">
+  <h3 class="modal-title">🌐 Kode index.html Sekolah</h3>
+  <p class="modal-desc" id="kodeGithubDesc"></p>
+  <textarea id="textareaKodeGithub" rows="9" readonly style="font-family:monospace;font-size:11px;background:#f8fafc"></textarea>
+  <div class="modal-actions">
+    <button type="button" class="btn-secondary" onclick="tutupModal('modalKodeGithub')">Tutup</button>
+    <button type="button" class="btn-primary" onclick="salinTextareaGithub()">📋 Salin Kode HTML</button>
+  </div>
+</div></div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbzXLTEXCPGr3L0e44QVFTlZaxEJ-sR3dhjFHJGT9z_Lk62foH_8i-tPmEO1Wi5_wNo6/exec";
+let superPinCache = "";
+let superState = null;
+
+async function callApi(action, payload = {}) {
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(Object.assign({ action, isMasterPortal: true }, payload))
+  });
+  return await res.json();
+}
+
+(function initBrandingAndPwa() {
+  const c = document.createElement("canvas");
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext("2d");
+  const g = ctx.createLinearGradient(0, 0, 512, 512);
+  g.addColorStop(0, "#1e3a8a"); g.addColorStop(1, "#0f172a");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 512);
+  ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 14;
+  ctx.beginPath(); ctx.arc(256, 256, 224, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = "#1e293b"; ctx.beginPath(); ctx.moveTo(108, 468); ctx.quadraticCurveTo(256, 370, 404, 468); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(204, 382); ctx.lineTo(256, 458); ctx.lineTo(308, 382); ctx.fill();
+  ctx.fillStyle = "#dc2626"; ctx.fillRect(247, 398, 18, 56);
+  ctx.fillStyle = "#f1c27d"; ctx.beginPath(); ctx.ellipse(256, 268, 92, 108, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#090d16"; ctx.beginPath(); ctx.moveTo(158, 206); ctx.quadraticCurveTo(256, 106, 354, 206); ctx.lineTo(344, 224); ctx.lineTo(168, 224); ctx.fill();
+  ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 10;
+  ctx.beginPath(); ctx.arc(214, 256, 32, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(298, 256, 32, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(246, 256); ctx.lineTo(266, 256); ctx.stroke();
+  ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(214, 256, 8, 0, Math.PI * 2); ctx.arc(298, 256, 8, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#334155"; ctx.beginPath(); ctx.ellipse(256, 316, 44, 11, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(226, 344); ctx.quadraticCurveTo(256, 406, 286, 344); ctx.fill();
+  ctx.fillStyle = "#fbbf24"; ctx.font = "900 40px sans-serif"; ctx.textAlign = "center"; ctx.fillText("SAGAS CBT", 256, 495);
+
+  const png = c.toDataURL("image/png");
+  document.getElementById("appleTouchIcon").href = png;
+  document.getElementById("favIcon").href = png;
+  document.getElementById("logoAgusSalimSlot").innerHTML = `<img src="${png}" alt="SAGAS CBT">`;
+  const manifest = { name: "SAGAS CBT • Gugus H. Agus Salim", short_name: "SAGAS CBT", start_url: window.location.href, display: "standalone", background_color: "#0f172a", theme_color: "#0f172a", icons: [{ src: png, sizes: "512x512", type: "image/png" }] };
+  document.getElementById("webManifest").href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
+})();
+
+window.addEventListener("DOMContentLoaded", muatPortalSekolah);
+
+async function muatPortalSekolah() {
+  const box = document.getElementById("portalSchoolList");
+  box.innerHTML = '<div class="detail-box">Memuat daftar sekolah...</div>';
+  try {
+    const res = await callApi("getPortalSchools");
+    const list = (res.daftarSekolah || []).filter(s => s.status === "AKTIF");
+    if (!list.length) {
+      box.innerHTML = '<div class="detail-box">Belum ada sekolah aktif. Silakan masuk sebagai Superadmin untuk menambahkan sekolah.</div>';
+      return;
+    }
+    box.innerHTML = list.map(s => `
+      <a href="./${s.schoolId}/" class="school-link-card">
+        <div>
+          <strong style="font-size:14.5px;color:#1e3a8a">${s.namaSekolah}</strong>
+          <div style="font-size:11.5px;color:#64748b">Kec. ${s.kecamatan} • Kab. ${s.kabupaten}</div>
+        </div>
+        <span style="font-weight:800;color:#2563eb;font-size:13px">Masuk →</span>
+      </a>
+    `).join("");
+  } catch (e) {
+    box.innerHTML = '<div class="detail-box">Gagal memuat daftar sekolah. Klik Segarkan.</div>';
+  }
+}
+
+function bukaModalSuperadmin() {
+  document.getElementById("superPinInput").value = "";
+  document.getElementById("modalLoginSuper").classList.remove("hidden");
+  setTimeout(() => document.getElementById("superPinInput").focus(), 100);
+}
+
+async function prosesLoginSuperadmin() {
+  const p = document.getElementById("superPinInput").value.trim();
+  if (!p) return;
+  const btn = document.getElementById("btnLoginSuper");
+  btn.disabled = true; btn.textContent = "Memeriksa...";
+  try {
+    const res = await callApi("loginPanelDenganPin", { pin: p, schoolId: "" });
+    btn.disabled = false; btn.textContent = "Masuk";
+    if (!res.ok || res.akun.role !== "SUPERADMIN") {
+      alert(res.pesan || "Hanya PIN Superadmin yang dapat masuk di Portal Utama.");
+      return;
+    }
+    superPinCache = p;
+    superState = res;
+    tutupModal("modalLoginSuper");
+    document.getElementById("portalScreen").classList.add("hidden");
+    document.getElementById("superadminScreen").classList.remove("hidden");
+    renderSuperadminDashboard();
+  } catch (e) {
+    btn.disabled = false; btn.textContent = "Masuk";
+    alert("Gagal terhubung ke server.");
+  }
+}
+
+async function refreshSuperadmin() {
+  const res = await callApi("loginPanelDenganPin", { pin: superPinCache, schoolId: "" });
+  if (res.ok) { superState = res; renderSuperadminDashboard(); }
+}
+
+function keluarSuperadmin() {
+  superPinCache = "";
+  superState = null;
+  document.getElementById("superadminScreen").classList.add("hidden");
+  document.getElementById("portalScreen").classList.remove("hidden");
+  muatPortalSekolah();
+}
+
+function pilihTabSuper(tab) {
+  ["sekolah", "monitor", "keamanan"].forEach(t => {
+    const c = t.charAt(0).toUpperCase() + t.slice(1);
+    document.getElementById("superTab" + c).classList.add("hidden");
+    document.getElementById("tabBtn" + c).classList.remove("active");
+  });
+  const cA = tab.charAt(0).toUpperCase() + tab.slice(1);
+  document.getElementById("superTab" + cA).classList.remove("hidden");
+  document.getElementById("tabBtn" + cA).classList.add("active");
+  if (tab === "monitor") muatDetailSekolahSuper();
+}
+
+function renderSuperadminDashboard() {
+  document.getElementById("linkMasterSheet").href = superState.masterUrl || "#";
+  const c = document.getElementById("listSekolahContainer");
+  const selMon = document.getElementById("superSelectSchoolMonitor");
+  c.innerHTML = "";
+  selMon.innerHTML = "";
+
+  const list = superState.daftarSekolah || [];
+  if (!list.length) {
+    c.innerHTML = '<div class="detail-box">Belum ada sekolah terdaftar. Gunakan formulir di atas untuk menambahkan sekolah pertama.</div>';
+    return;
+  }
+
+  list.forEach(s => {
+    selMon.innerHTML += `<option value="${s.schoolId}">${s.namaSekolah} (${s.schoolId})</option>`;
+    c.innerHTML += `
+      <div class="detail-box" style="background:#fff">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div>
+            <span class="status-chip ${s.status === 'AKTIF' ? 'chip-green' : 'chip-red'}">${s.status}</span>
+            <strong style="font-size:14.5px;margin-left:4px">${s.namaSekolah}</strong>
+            <div style="font-size:11.5px;color:#64748b;margin-top:3px">
+              Folder GitHub: <code>/${s.schoolId}/index.html</code> • Kec. ${s.kecamatan}, Kab. ${s.kabupaten}<br>
+              PIN Admin SD: <strong>${s.pinAdmin}</strong> • Kode Keluar: <strong>${s.kodeKeluar}</strong>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:9px">
+          <button type="button" class="icon-btn green-icon" onclick="unduhHtmlSekolahBersih('${s.schoolId}','${s.namaSekolah}')">⬇ Unduh index.html</button>
+          <button type="button" class="icon-btn grid-icon" onclick="bukaModalKodeGithub('${s.schoolId}','${s.namaSekolah}')">📋 Salin Kode HTML</button>
+          <button type="button" class="icon-btn amber-icon" onclick="isiFormEditSekolah('${s.schoolId}','${s.namaSekolah}','${s.kecamatan}','${s.kabupaten}','${s.pinAdmin}','${s.kodeKeluar}','${s.status}')">✏️ Edit Sekolah</button>
+          <a href="${s.spreadsheetUrl}" target="_blank" class="icon-btn" style="text-decoration:none">📗 Sheets</a>
+          <button type="button" class="icon-btn lock-icon" onclick="hapusSekolahBtn('${s.schoolId}','${s.namaSekolah}')">🗑 Hapus</button>
+        </div>
+      </div>
+    `;
+  });
+}
+
+function isiFormEditSekolah(id, nama, kec, kab, pinAdm, kodeKel, status) {
+  document.getElementById("sekOldId").value = id;
+  document.getElementById("sekInputId").value = id;
+  document.getElementById("sekInputNama").value = nama;
+  document.getElementById("sekInputKec").value = kec;
+  document.getElementById("sekInputKab").value = kab;
+  document.getElementById("sekInputPinAdmin").value = pinAdm;
+  document.getElementById("sekInputKodeKeluar").value = kodeKel;
+  document.getElementById("sekInputStatus").value = status;
+  document.getElementById("btnBatalEditSekolah").classList.remove("hidden");
+  document.getElementById("btnSimpanSekolah").textContent = "💾 Simpan Perubahan Sekolah";
+  document.getElementById("sekInputId").scrollIntoView({ behavior: "smooth" });
+}
+
+function resetFormSekolah() {
+  document.getElementById("sekOldId").value = "";
+  document.getElementById("sekInputId").value = "";
+  document.getElementById("sekInputNama").value = "";
+  document.getElementById("sekInputKec").value = "Bumiayu";
+  document.getElementById("sekInputKab").value = "Brebes";
+  document.getElementById("sekInputPinAdmin").value = "170845";
+  document.getElementById("sekInputKodeKeluar").value = "80808";
+  document.getElementById("sekInputStatus").value = "AKTIF";
+  document.getElementById("btnBatalEditSekolah").classList.add("hidden");
+  document.getElementById("btnSimpanSekolah").textContent = "🏫 Simpan & Buat Database Sekolah";
+}
+
+async function simpanProfilSekolahBtn() {
+  const btn = document.getElementById("btnSimpanSekolah");
+  btn.disabled = true; btn.textContent = "Memproses...";
+  const res = await callApi("simpanProfilSekolah", {
+    pin: superPinCache,
+    payload: {
+      oldSchoolId: document.getElementById("sekOldId").value.trim(),
+      schoolId: document.getElementById("sekInputId").value.trim().toLowerCase(),
+      namaSekolah: document.getElementById("sekInputNama").value.trim(),
+      kecamatan: document.getElementById("sekInputKec").value.trim(),
+      kabupaten: document.getElementById("sekInputKab").value.trim(),
+      pinAdmin: document.getElementById("sekInputPinAdmin").value.trim(),
+      kodeKeluar: document.getElementById("sekInputKodeKeluar").value.trim(),
+      status: document.getElementById("sekInputStatus").value
+    }
+  });
+  btn.disabled = false;
+  alert(res.pesan);
+  if (res.ok) { resetFormSekolah(); refreshSuperadmin(); }
+}
+
+async function hapusSekolahBtn(schoolId, namaSekolah) {
+  if (!confirm(`Hapus "${namaSekolah}" (${schoolId}) dari daftar sekolah SAGAS CBT?`)) return;
+  const hapusDrive = confirm(`Apakah file Google Sheets milik "${namaSekolah}" juga ingin dipindahkan ke Sampah Google Drive?\n\nKlik OK untuk memindahkan ke Sampah Drive, atau Batal untuk menyimpan file Sheets-nya.`);
+  const res = await callApi("hapusProfilSekolah", {
+    pin: superPinCache,
+    schoolIdTarget: schoolId,
+    hapusFileDrive: hapusDrive
+  });
+  alert(res.pesan);
+  if (res.ok) refreshSuperadmin();
+}
+
+async function muatDetailSekolahSuper() {
+  const sId = document.getElementById("superSelectSchoolMonitor").value;
+  const box = document.getElementById("superMonitorSummary");
+  if (!sId) return;
+  box.innerHTML = '<div class="detail-box">Memuat statistik sekolah...</div>';
+  const res = await callApi("loginPanelDenganPin", { pin: superPinCache, schoolId: sId });
+  if (!res.ok) return;
+  box.innerHTML = `
+    <div class="detail-box" style="background:#eff6ff;border-color:#93c5fd">
+      <strong>${res.sekolahAktif.namaSekolah}</strong> (<code>/${sId}/</code>)<br>
+      Rombel: <strong>${res.rombelList.length}</strong> • Siswa: <strong>${res.siswaList.length}</strong> • Paket Soal: <strong>${res.paketList.length}</strong> • Nilai Masuk: <strong>${res.nilaiList.length}</strong>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Peran / Kelas</th><th>Nama Guru / Admin</th><th>PIN Akses</th></tr></thead>
+        <tbody>${res.akunList.map(a => `<tr><td>${a.role === 'ADMIN_SEKOLAH' ? 'Admin Sekolah' : 'Guru Kelas ' + a.tingkat}</td><td>${a.namaGuru}</td><td><strong>${a.pin}</strong></td></tr>`).join("")}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+async function simpanPinSuperBaru() {
+  const baru = document.getElementById("inputPinSuperBaru").value.trim();
+  const res = await callApi("ubahPinSuperadmin", { pinLama: superPinCache, pinBaru: baru });
+  alert(res.pesan);
+  if (res.ok) { superPinCache = res.pinBaru; document.getElementById("inputPinSuperBaru").value = ""; }
+}
+
+// ==================== GENERATOR FILE INDEX.HTML BERSIH PER SEKOLAH ====================
+function buildCleanSchoolHtml(schoolId, namaSekolah) {
+  return `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+  <title>SAGAS CBT • ${namaSekolah}</title>
   <meta name="theme-color" content="#0f172a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -158,7 +600,7 @@
           <div class="brand-sub">Sistem Asesmen di Gugus H. Agus Salim<br>Platform Ujian Digital Terpadu Sekbin VI Kec. Bumiayu</div>
         </div>
       </div>
-      <div class="school-pill" id="lblHeaderSekolah">Menghubungkan ke server...</div>
+      <div class="school-pill" id="lblHeaderSekolah">${namaSekolah}</div>
     </div>
 
     <div class="card">
@@ -182,7 +624,7 @@
     </div>
 
     <div class="card" style="padding:12px">
-      <button class="btn-admin-entry" onclick="bukaModalAdmin()">🔐 Masuk Panel Guru (Kelas 1–6) / Admin Sekolah / Superadmin</button>
+      <button class="btn-admin-entry" onclick="bukaModalAdmin()">🔐 Masuk Panel Guru (Kelas 1–6) / Admin Sekolah</button>
     </div>
 
     <div class="dev-footer">
@@ -237,24 +679,17 @@
     </div>
   </div>
 
-  <!-- 4. PANEL GURU / ADMIN SEKOLAH / SUPERADMIN -->
+  <!-- 4. PANEL GURU & ADMIN SEKOLAH -->
   <div id="adminScreen" class="hidden">
     <div class="school-header" style="padding:14px">
       <div class="school-pill" id="adminRoleBadge" style="margin-bottom:6px">PANEL GURU</div>
       <h1 style="font-size:17px;color:#fff;margin:0" id="adminHeaderName">Monitoring Asesmen</h1>
-      <div class="brand-sub" id="adminHeaderSub">SAGAS CBT</div>
+      <div class="brand-sub" id="adminHeaderSub">${namaSekolah}</div>
     </div>
 
     <div class="no-print" style="display:flex;gap:8px;margin-bottom:12px">
       <button class="btn-secondary" style="flex:1" onclick="keluarAdmin()">← Keluar Panel</button>
       <button class="btn-primary" style="flex:1;padding:10px" onclick="refreshAdminData()">🔄 Segarkan Data</button>
-    </div>
-
-    <div id="superadminControlBox" class="card hidden no-print" style="padding:12px;background:#eff6ff;border-color:#93c5fd">
-      <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:8px">
-        <div><label class="field-label">Sekolah Aktif (Superadmin):</label><select id="superadminSchoolSelect" onchange="gantiSekolahSuperadmin()" style="margin:0;padding:8px;font-size:13px"></select></div>
-        <div><label class="field-label">Filter Tingkat:</label><select id="superadminKelasFilter" onchange="renderSemuaTabAdmin()" style="margin:0;padding:8px;font-size:13px"><option value="ALL">Semua (1–6)</option><option value="1">Kelas 1</option><option value="2">Kelas 2</option><option value="3">Kelas 3</option><option value="4">Kelas 4</option><option value="5">Kelas 5</option><option value="6">Kelas 6</option></select></div>
-      </div>
     </div>
 
     <div id="schoolAdminFilterBox" class="card hidden no-print" style="padding:12px">
@@ -270,10 +705,8 @@
       <button class="tab-btn" id="tabBtnRombel" onclick="pilihTabAdmin('rombel')">👨‍🎓 Rombel & Siswa</button>
       <button class="tab-btn" id="tabBtnForum" onclick="pilihTabAdmin('forum')">💬 Forum KKG</button>
       <button class="tab-btn" id="tabBtnPengaturan" onclick="pilihTabAdmin('pengaturan')">⚙️ Pengaturan</button>
-      <button class="tab-btn hidden" id="tabBtnSekolah" onclick="pilihTabAdmin('sekolah')">🏫 Kelola Sekolah</button>
     </div>
 
-    <!-- TAB 1: PROGRES -->
     <div id="adminTabProgres" class="card">
       <strong style="font-size:15px;display:block;margin-bottom:8px">Monitoring Progres Multi-Token</strong>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
@@ -284,7 +717,6 @@
       <div class="table-wrap"><table><thead><tr><th>Rombel</th><th>Abs</th><th>Nama Siswa</th><th>Status Token</th><th>Aksi</th></tr></thead><tbody id="tbodyProgres"></tbody></table></div>
     </div>
 
-    <!-- TAB 2: LEGER NILAI -->
     <div id="adminTabLeger" class="card hidden">
       <div class="no-print">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
@@ -320,7 +752,6 @@
       </div>
     </div>
 
-    <!-- TAB 3: ANALISIS & GRAFIK -->
     <div id="adminTabAnalisis" class="card hidden">
       <strong style="font-size:15px;display:block;margin-bottom:8px">📈 Analisis Nilai Akhir, Grafik & Butir Soal</strong>
       <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:12px;margin-bottom:12px">
@@ -346,7 +777,6 @@
       <div class="table-wrap"><table><thead><tr><th>Abs</th><th>Nama Siswa</th><th>Asli</th><th>Remidi</th><th>Akhir</th><th>Status</th></tr></thead><tbody id="tbodyAnalisis"></tbody></table></div>
     </div>
 
-    <!-- TAB 4: SOAL & KISI-KISI -->
     <div id="adminTabSoal" class="card hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
         <strong style="font-size:15px">Paket Soal, Kisi-Kisi & Token</strong>
@@ -399,7 +829,6 @@
       </div>
     </div>
 
-    <!-- TAB 5: ROMBEL & SISWA -->
     <div id="adminTabRombel" class="card hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
         <strong style="font-size:15px">Rombel & Daftar Siswa</strong>
@@ -421,7 +850,6 @@
       </div>
     </div>
 
-    <!-- TAB 6: FORUM KKG -->
     <div id="adminTabForum" class="card hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
         <div><strong style="font-size:15px">💬 Forum KKG Gugus H. Agus Salim</strong><div style="font-size:11.5px;color:#64748b">Diskusi & berbagi soal se-jenjang kelas</div></div>
@@ -440,7 +868,6 @@
       </div>
     </div>
 
-    <!-- TAB 7: PENGATURAN -->
     <div id="adminTabPengaturan" class="card hidden">
       <div id="boxPengaturanSekolah" class="hidden" style="margin-bottom:16px;padding-bottom:14px;border-bottom:2px solid #e2e8f0">
         <strong style="font-size:15px;display:block;margin-bottom:6px;color:#1e3a8a">🏫 Pengaturan Sekolah, Kode Keluar & Kop Leger</strong>
@@ -460,35 +887,6 @@
         <button type="button" id="btnTambahGuru" class="icon-btn grid-icon hidden" onclick="tambahAkunGuruPrompt()">+ Tambah Guru</button>
       </div>
       <div id="listAkunContainer"></div>
-    </div>
-
-    <!-- TAB 8: KELOLA SEKOLAH & GENERATOR INDEX.HTML (SUPERADMIN) -->
-    <div id="adminTabSekolah" class="card hidden">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <strong style="font-size:15px">🏫 Manajemen Sekolah & Generator HTML</strong>
-        <a id="linkMasterSheet" href="#" target="_blank" style="font-size:11.5px;font-weight:700;color:#1d4ed8;text-decoration:none;background:#dbeafe;padding:5px 9px;border-radius:8px">📘 Master Sheets</a>
-      </div>
-      <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:12px;margin-bottom:14px">
-        <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:8px">
-          <div><label class="field-label">ID Folder GitHub *</label><input type="text" id="sekInputId" placeholder="sdnkaliwadas02" style="padding:8px;text-transform:lowercase"></div>
-          <div><label class="field-label">Nama Sekolah *</label><input type="text" id="sekInputNama" placeholder="SDN Kaliwadas 02" style="padding:8px"></div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          <div><label class="field-label">Kecamatan</label><input type="text" id="sekInputKec" value="Bumiayu" style="padding:8px"></div>
-          <div><label class="field-label">Kabupaten</label><input type="text" id="sekInputKab" value="Brebes" style="padding:8px"></div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
-          <div><label class="field-label">PIN Admin</label><input type="text" id="sekInputPinAdmin" value="123456" style="padding:8px;text-align:center;font-weight:700"></div>
-          <div><label class="field-label">Kode Keluar</label><input type="text" id="sekInputKodeKeluar" value="80808" style="padding:8px;text-align:center;font-weight:700"></div>
-          <div><label class="field-label">Status</label><select id="sekInputStatus" style="padding:8px"><option value="AKTIF">AKTIF</option><option value="NONAKTIF">NONAKTIF</option></select></div>
-        </div>
-        <button type="button" class="btn-primary" id="btnSimpanSekolah" onclick="simpanProfilSekolahBtn()">🏫 Simpan & Buat Database Sekolah</button>
-      </div>
-      <div id="listSekolahContainer"></div>
-      <div style="margin-top:14px;padding-top:12px;border-top:2px solid #e2e8f0">
-        <strong style="font-size:13.5px;display:block;margin-bottom:6px;color:#b91c1c">🔐 Ubah PIN Superadmin</strong>
-        <div style="display:flex;gap:8px"><input type="text" id="inputPinSuperBaru" class="token-input" placeholder="PIN baru" style="margin:0;padding:9px"><button type="button" class="btn-danger" style="width:auto;padding:0 16px" onclick="simpanPinSuperBaru()">Ubah</button></div>
-      </div>
     </div>
   </div>
 </div>
@@ -534,8 +932,8 @@
 </div></div>
 
 <div id="modalLoginAdmin" class="modal-backdrop hidden"><div class="modal-box">
-  <h3 class="modal-title">🔐 Masuk Panel SAGAS CBT</h3>
-  <p class="modal-desc">Masukkan <strong>Kode Guru (1–6)</strong>, <strong>Admin Sekolah</strong>, atau <strong>Superadmin</strong>.</p>
+  <h3 class="modal-title">🔐 Masuk Panel ${namaSekolah}</h3>
+  <p class="modal-desc">Masukkan <strong>Kode Guru (Kelas 1–6)</strong> atau <strong>Kode Admin Sekolah</strong>.</p>
   <input type="password" id="adminPinInput" class="token-input" inputmode="numeric" placeholder="••••••" onkeydown="if(event.key==='Enter')prosesLoginAdmin()">
   <div class="modal-actions"><button type="button" class="btn-secondary" onclick="tutupModal('modalLoginAdmin')">Batal</button><button type="button" class="btn-primary" id="btnLoginAdmin" onclick="prosesLoginAdmin()">Masuk</button></div>
 </div></div>
@@ -562,38 +960,16 @@
   <div class="modal-actions"><button type="button" class="btn-secondary" onclick="tutupModal('modalSalinForum')">Batal</button><button type="button" class="btn-primary" onclick="eksekusiSalinForum()">Salin</button></div>
 </div></div>
 
-<div id="modalKodeGithub" class="modal-backdrop hidden"><div class="modal-box">
-  <h3 class="modal-title">🌐 File index.html Sekolah</h3>
-  <p class="modal-desc" id="kodeGithubDesc"></p>
-  <textarea id="textareaKodeGithub" rows="8" readonly style="font-family:monospace;font-size:11px;background:#f8fafc"></textarea>
-  <div class="modal-actions"><button type="button" class="btn-secondary" onclick="tutupModal('modalKodeGithub')">Tutup</button><button type="button" class="btn-primary" onclick="salinTextareaGithub()">📋 Salin Kode HTML</button></div>
-</div></div>
-
 <script>
-const API_URL = "https://script.google.com/macros/s/AKfycbzXLTEXCPGr3L0e44QVFTlZaxEJ-sR3dhjFHJGT9z_Lk62foH_8i-tPmEO1Wi5_wNo6/exec";
-// Jika file ini ditaruh di folder khusus sekolah (misal: sdnpruwatan02/index.html), isi FIXED_SCHOOL_ID = "sdnpruwatan02".
-// Jika ditaruh di root master (sagascbtbmy.github.io/index.html), biarkan kosong "" agar otomatis membaca nama folder URL.
-const FIXED_SCHOOL_ID = "";
-const DEFAULT_SCHOOL_ID = "sdnpruwatan02";
-
-function detectSchoolId() {
-  if (FIXED_SCHOOL_ID) return FIXED_SCHOOL_ID.trim().toLowerCase();
-  const p = new URLSearchParams(window.location.search).get("school");
-  if (p) return p.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
-  const seg = window.location.pathname.split("/").filter(s => s && s.toLowerCase() !== "index.html");
-  if (seg.length > 0) {
-    const last = seg[seg.length - 1].toLowerCase().replace(/[^a-z0-9_-]/g, "");
-    if (last && !last.endsWith(".github.io")) return last;
-  }
-  return DEFAULT_SCHOOL_ID;
-}
-let currentSchoolId = detectSchoolId();
+const API_URL = "${API_URL}";
+const FIXED_SCHOOL_ID = "${schoolId}";
+let currentSchoolId = FIXED_SCHOOL_ID;
 
 async function callApi(action, payload = {}) {
   const res = await fetch(API_URL, {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify(Object.assign({ action, schoolId: currentSchoolId }, payload))
+    body: JSON.stringify(Object.assign({ action, schoolId: currentSchoolId, isMasterPortal: false }, payload))
   });
   return await res.json();
 }
@@ -624,14 +1000,14 @@ async function callApi(action, payload = {}) {
   const png = c.toDataURL("image/png");
   document.getElementById("appleTouchIcon").href = png;
   document.getElementById("favIcon").href = png;
-  document.getElementById("logoAgusSalimSlot").innerHTML = `<img src="${png}" alt="SAGAS CBT">`;
-  const manifest = { name: "SAGAS CBT • Gugus H. Agus Salim", short_name: "SAGAS CBT", start_url: window.location.href, display: "standalone", background_color: "#0f172a", theme_color: "#0f172a", icons: [{ src: png, sizes: "512x512", type: "image/png" }] };
+  document.getElementById("logoAgusSalimSlot").innerHTML = '<img src="' + png + '" alt="SAGAS CBT">';
+  const manifest = { name: "SAGAS CBT • ${namaSekolah}", short_name: "SAGAS CBT", start_url: window.location.href, display: "standalone", background_color: "#0f172a", theme_color: "#0f172a", icons: [{ src: png, sizes: "512x512", type: "image/png" }] };
   document.getElementById("webManifest").href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
 })();
 
 const huruf = ['A', 'B', 'C', 'D'];
 let publicData = { sekolah: null, rombelList: [], siswaByRombel: {} };
-let activePaket = null, activeSoalList = [], validUnlockPins = ['80808', '21212'];
+let activePaket = null, activeSoalList = [], validUnlockPins = ['80808'];
 let studentInfo = { idRombel: '', tingkat: '', namaRombel: '', absen: '', nama: '' };
 let userAnswers = [], currentIdx = 0, reviewIdx = 0, examLockActive = false, intentionalExit = false, violationCount = 0;
 let examTimerInterval = null, sisaDetikUjian = 0;
@@ -647,14 +1023,14 @@ async function muatPublicData() {
   try {
     const res = await callApi('getPublicInitData');
     if (!res.ok) {
-      document.getElementById('lblHeaderSekolah').textContent = 'Sekolah Tidak Terdaftar';
-      selRombel.innerHTML = `<option value="">${res.pesan}</option>`;
+      document.getElementById('lblHeaderSekolah').textContent = 'Sekolah Tidak Aktif';
+      selRombel.innerHTML = '<option value="">' + res.pesan + '</option>';
       return;
     }
     publicData = res;
-    document.getElementById('lblHeaderSekolah').textContent = `${res.sekolah.namaSekolah} • Kec. ${res.sekolah.kecamatan}`;
+    document.getElementById('lblHeaderSekolah').textContent = res.sekolah.namaSekolah + ' • Kec. ' + res.sekolah.kecamatan;
     selRombel.innerHTML = res.rombelList.length ? '<option value="">-- Ketuk untuk memilih kelas --</option>' : '<option value="">Belum ada kelas terdaftar</option>';
-    res.rombelList.forEach(r => selRombel.innerHTML += `<option value="${r.idRombel}">${r.namaRombel}</option>`);
+    res.rombelList.forEach(r => selRombel.innerHTML += '<option value="' + r.idRombel + '">' + r.namaRombel + '</option>');
   } catch (e) {
     selRombel.innerHTML = '<option value="">Gagal terhubung ke server</option>';
   }
@@ -677,7 +1053,7 @@ function onRombelChange() {
   const s = document.getElementById('siswaSelect'); s.disabled = false;
   const list = publicData.siswaByRombel[idR] || [];
   s.innerHTML = list.length ? '<option value="">-- Ketuk untuk memilih nama --</option>' : '<option value="">Belum ada siswa</option>';
-  list.forEach(x => s.innerHTML += `<option value="${x.absen}|${x.nama}">${x.absen}. ${x.nama}</option>`);
+  list.forEach(x => s.innerHTML += '<option value="' + x.absen + '|' + x.nama + '">' + x.absen + '. ' + x.nama + '</option>');
   document.getElementById('stepBox3').className = 'step-box locked-step'; document.getElementById('stepStatus3').textContent = 'Terkunci';
   const t = document.getElementById('tokenInput'); t.disabled = true; t.value = ''; document.getElementById('btnStart').disabled = true;
 }
@@ -713,10 +1089,10 @@ async function cekSebelumMulai() {
     const res = await callApi('mulaiUjianSiswa', { idRombel: idR, tingkat: studentInfo.tingkat, namaRombel: studentInfo.namaRombel, absen, nama, token: tok });
     btn.disabled = false; btn.textContent = 'Mulai Mengerjakan →';
     if (!res.ok) { alert(res.pesan); return; }
-    activePaket = res.paket; validUnlockPins = res.validPins || ['80808', '21212'];
-    document.getElementById('konfPaket').textContent = `${activePaket.jenisAsesmen} • ${activePaket.mapel} (${activePaket.token})`;
+    activePaket = res.paket; validUnlockPins = res.validPins || ['80808'];
+    document.getElementById('konfPaket').textContent = activePaket.jenisAsesmen + ' • ' + activePaket.mapel + ' (' + activePaket.token + ')';
     document.getElementById('konfNama').textContent = nama;
-    document.getElementById('konfAbsen').textContent = `${studentInfo.namaRombel} • Absen ${absen}`;
+    document.getElementById('konfAbsen').textContent = studentInfo.namaRombel + ' • Absen ' + absen;
     document.getElementById('modalKonfirmasiNama').classList.remove('hidden');
   } catch (e) {
     btn.disabled = false; btn.textContent = 'Mulai Mengerjakan →'; alert('Gagal terhubung ke server.');
@@ -740,8 +1116,8 @@ function konfirmasiMulaiUjian() {
   const el = document.documentElement; if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
   history.pushState({ ujian: true }, '', location.href);
 
-  document.getElementById('lblStudentName').textContent = `${studentInfo.absen}. ${studentInfo.nama}`;
-  document.getElementById('lblPacketInfo').textContent = `${studentInfo.namaRombel} • ${activePaket.mapel} (${activePaket.token})`;
+  document.getElementById('lblStudentName').textContent = studentInfo.absen + '. ' + studentInfo.nama;
+  document.getElementById('lblPacketInfo').textContent = studentInfo.namaRombel + ' • ' + activePaket.mapel + ' (' + activePaket.token + ')';
   document.getElementById('startScreen').classList.add('hidden');
   document.getElementById('resultScreen').classList.add('hidden');
   document.getElementById('examScreen').classList.remove('hidden');
@@ -756,7 +1132,7 @@ function mulaiTimerUjian(menit) {
   sisaDetikUjian = menit * 60; pill.classList.remove('hidden', 'danger');
   const tick = () => {
     const m = Math.floor(Math.max(0, sisaDetikUjian) / 60), s = Math.max(0, sisaDetikUjian) % 60;
-    pill.textContent = `⏱ ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    pill.textContent = '⏱ ' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
     if (sisaDetikUjian <= 120) pill.classList.add('danger');
   };
   tick();
@@ -808,10 +1184,10 @@ function verifikasiKodeTutup() {
 
 function renderSoal(idx) {
   currentIdx = idx; const total = activeSoalList.length, item = activeSoalList[idx], sudah = userAnswers[idx] !== null;
-  let html = `<div class="q-header"><span class="q-pill">Soal ${idx + 1} dari ${total}</span><span class="q-status ${sudah ? 'answered' : 'unanswered'}">${sudah ? '✔ Sudah Dijawab' : '✖ Belum Dijawab'}</span></div><div class="q-text">${item.q}</div>`;
-  if (item.img) html += `<div class="q-img-wrap"><img src="${item.img}" onerror="this.parentElement.style.display='none'"></div>`;
+  let html = '<div class="q-header"><span class="q-pill">Soal ' + (idx + 1) + ' dari ' + total + '</span><span class="q-status ' + (sudah ? 'answered' : 'unanswered') + '">' + (sudah ? '✔ Sudah Dijawab' : '✖ Belum Dijawab') + '</span></div><div class="q-text">' + item.q + '</div>';
+  if (item.img) html += '<div class="q-img-wrap"><img src="' + item.img + '" onerror="this.parentElement.style.display=\\'none\\'"></div>';
   item.opts.forEach((opt, j) => {
-    html += `<button type="button" class="option-btn ${userAnswers[idx] === j ? 'selected' : ''}" onclick="pilihJawaban(${j})"><span class="option-letter">${huruf[j]}</span><span>${opt}</span></button>`;
+    html += '<button type="button" class="option-btn ' + (userAnswers[idx] === j ? 'selected' : '') + '" onclick="pilihJawaban(' + j + ')"><span class="option-letter">' + huruf[j] + '</span><span>' + opt + '</span></button>';
   });
   document.getElementById('questionCard').innerHTML = html;
   document.getElementById('btnPrev').disabled = (idx === 0);
@@ -820,10 +1196,10 @@ function renderSoal(idx) {
   else { btnNext.textContent = 'Lanjutkan →'; btnNext.className = 'btn-next'; btnNext.onclick = () => renderSoal(currentIdx + 1); }
 
   const terjawab = userAnswers.filter(v => v !== null).length;
-  document.getElementById('badgeGridCount').textContent = `${terjawab}/${total}`;
-  document.getElementById('txtSudah').textContent = `✔ Sudah dijawab: ${terjawab}`;
-  document.getElementById('txtBelum').textContent = `✖ Belum dijawab: ${total - terjawab}`;
-  document.getElementById('progressBar').style.width = `${(terjawab / total) * 100}%`;
+  document.getElementById('badgeGridCount').textContent = terjawab + '/' + total;
+  document.getElementById('txtSudah').textContent = '✔ Sudah dijawab: ' + terjawab;
+  document.getElementById('txtBelum').textContent = '✖ Belum dijawab: ' + (total - terjawab);
+  document.getElementById('progressBar').style.width = ((terjawab / total) * 100) + '%';
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -832,7 +1208,7 @@ function prevSoal() { if (currentIdx > 0) renderSoal(currentIdx - 1); }
 function nextSoal() { if (currentIdx < activeSoalList.length - 1) renderSoal(currentIdx + 1); }
 function kirimProgresKeServer() {
   if (!activePaket || !studentInfo.absen) return;
-  callApi('updateProgresSiswa', { info: { idRombel: studentInfo.idRombel, tingkat: studentInfo.tingkat, namaRombel: studentInfo.namaRombel, absen: studentInfo.absen, nama: studentInfo.nama, token: activePaket.token, jenisAsesmen: activePaket.jenisAsesmen, namaPaket: activePaket.namaPaket, status: `Mengerjakan (${currentIdx + 1}/${activeSoalList.length})`, terjawab: userAnswers.filter(v => v !== null).length, totalSoal: activeSoalList.length, pelanggaran: violationCount } }).catch(() => {});
+  callApi('updateProgresSiswa', { info: { idRombel: studentInfo.idRombel, tingkat: studentInfo.tingkat, namaRombel: studentInfo.namaRombel, absen: studentInfo.absen, nama: studentInfo.nama, token: activePaket.token, jenisAsesmen: activePaket.jenisAsesmen, namaPaket: activePaket.namaPaket, status: 'Mengerjakan (' + (currentIdx + 1) + '/' + activeSoalList.length + ')', terjawab: userAnswers.filter(v => v !== null).length, totalSoal: activeSoalList.length, pelanggaran: violationCount } }).catch(() => {});
 }
 
 function bukaModalNomor() {
@@ -843,15 +1219,15 @@ function bukaModalNomor() {
     else { bList.push(i + 1); b.className = 'num-btn num-unanswered' + (i === currentIdx ? ' num-current' : ''); }
     b.onclick = () => { tutupModal('modalDetailNomor'); renderSoal(i); }; g.appendChild(b);
   });
-  document.getElementById('detailSudahText').textContent = `✔ Sudah dijawab (${sList.length}): ${sList.join(', ') || '-'}`;
-  document.getElementById('detailBelumText').textContent = `✖ Belum dijawab (${bList.length}): ${bList.join(', ') || 'Semua selesai!'}`;
+  document.getElementById('detailSudahText').textContent = '✔ Sudah dijawab (' + sList.length + '): ' + (sList.join(', ') || '-');
+  document.getElementById('detailBelumText').textContent = '✖ Belum dijawab (' + bList.length + '): ' + (bList.join(', ') || 'Semua selesai!');
   document.getElementById('modalDetailNomor').classList.remove('hidden');
 }
 
 async function kirimJawabanSiswa(force) {
   if (!force) {
     const belum = []; userAnswers.forEach((a, i) => { if (a === null) belum.push(i + 1); });
-    if (belum.length) { alert(`Masih ada ${belum.length} soal belum dijawab (Nomor: ${belum.join(', ')}).`); bukaModalNomor(); return; }
+    if (belum.length) { alert('Masih ada ' + belum.length + ' soal belum dijawab (Nomor: ' + belum.join(', ') + ').'); bukaModalNomor(); return; }
   }
   if (examTimerInterval) clearInterval(examTimerInterval);
   const btnNext = document.getElementById('btnNext'); btnNext.disabled = true; btnNext.textContent = 'Mengirim...';
@@ -863,13 +1239,13 @@ async function kirimJawabanSiswa(force) {
 
   document.getElementById('examScreen').classList.add('hidden'); document.getElementById('bottomNav').classList.add('hidden');
   document.getElementById('resultScreen').classList.remove('hidden');
-  document.getElementById('resHeaderStudent').textContent = `${studentInfo.namaRombel} • ${studentInfo.absen}. ${studentInfo.nama}`;
+  document.getElementById('resHeaderStudent').textContent = studentInfo.namaRombel + ' • ' + studentInfo.absen + '. ' + studentInfo.nama;
 
   if (activePaket.tampilNilai === 'TIDAK') {
     document.getElementById('resFinalScore').textContent = '✔'; document.getElementById('resCorrectWrong').textContent = 'Jawaban Terkirim';
     document.getElementById('reviewWrapper').classList.add('hidden'); document.getElementById('hiddenScoreNotice').classList.remove('hidden');
   } else {
-    document.getElementById('resFinalScore').textContent = nilai; document.getElementById('resCorrectWrong').textContent = `Benar: ${benar} • Salah: ${total - benar}`;
+    document.getElementById('resFinalScore').textContent = nilai; document.getElementById('resCorrectWrong').textContent = 'Benar: ' + benar + ' • Salah: ' + (total - benar);
     document.getElementById('reviewWrapper').classList.remove('hidden'); document.getElementById('hiddenScoreNotice').classList.add('hidden');
     renderReviewSoal(0);
   }
@@ -890,19 +1266,19 @@ function renderReviewSoal(idx) {
     b.className = 'num-btn ' + (userAnswers[i] === it.ans ? 'num-answered' : 'num-unanswered') + (i === idx ? ' num-current' : '');
     b.onclick = () => renderReviewSoal(i); g.appendChild(b);
   });
-  let html = `<div class="q-header"><span class="q-pill">Soal ${idx + 1} / ${total}</span><span class="q-status ${isOk ? 'answered' : 'unanswered'}">${isOk ? '✔ Benar' : '✖ Salah'}</span></div><div class="q-text">${item.q}</div>`;
+  let html = '<div class="q-header"><span class="q-pill">Soal ' + (idx + 1) + ' / ' + total + '</span><span class="q-status ' + (isOk ? 'answered' : 'unanswered') + '">' + (isOk ? '✔ Benar' : '✖ Salah') + '</span></div><div class="q-text">' + item.q + '</div>';
   item.opts.forEach((o, j) => {
     let cls = 'review-opt', bdg = '';
-    if (j === item.ans) { cls += ' key-correct'; bdg = `<span class="tag-pill ok">${j === uAns ? '✔ Jawabanmu' : '✔ Kunci'}</span>`; }
-    else if (j === uAns) { cls += ' user-wrong'; bdg = `<span class="tag-pill err">✖ Jawabanmu</span>`; }
-    html += `<div class="${cls}"><span><strong>${huruf[j]}.</strong> ${o}</span>${bdg}</div>`;
+    if (j === item.ans) { cls += ' key-correct'; bdg = '<span class="tag-pill ok">' + (j === uAns ? '✔ Jawabanmu' : '✔ Kunci') + '</span>'; }
+    else if (j === uAns) { cls += ' user-wrong'; bdg = '<span class="tag-pill err">✖ Jawabanmu</span>'; }
+    html += '<div class="' + cls + '"><span><strong>' + huruf[j] + '.</strong> ' + o + '</span>' + bdg + '</div>';
   });
   document.getElementById('reviewCard').innerHTML = html;
   document.getElementById('btnRevPrev').disabled = idx === 0; document.getElementById('btnRevNext').disabled = idx === total - 1;
 }
 function navReview(s) { const n = reviewIdx + s; if (n >= 0 && n < activeSoalList.length) renderReviewSoal(n); }
 
-// ==================== PANEL GURU / ADMIN / SUPERADMIN ====================
+// PANEL GURU & ADMIN SEKOLAH
 function bukaModalAdmin() { document.getElementById('adminPinInput').value = ''; document.getElementById('modalLoginAdmin').classList.remove('hidden'); setTimeout(() => document.getElementById('adminPinInput').focus(), 100); }
 async function prosesLoginAdmin() {
   const p = document.getElementById('adminPinInput').value.trim(); if (!p) return;
@@ -912,7 +1288,6 @@ async function prosesLoginAdmin() {
     btn.disabled = false; btn.textContent = 'Masuk';
     if (!res.ok) { alert(res.pesan); return; }
     tutupModal('modalLoginAdmin'); adminState = res;
-    if (res.sekolahAktif) currentSchoolId = res.sekolahAktif.schoolId;
     bukaDashboardAdmin();
   } catch (e) { btn.disabled = false; btn.textContent = 'Masuk'; alert('Gagal terhubung ke server.'); }
 }
@@ -921,30 +1296,27 @@ async function refreshAdminData() {
   const res = await callApi('loginPanelDenganPin', { pin: adminPinCache });
   if (res.ok) { adminState = res; renderSemuaTabAdmin(); muatPublicData(); }
 }
-function gantiSekolahSuperadmin() { currentSchoolId = document.getElementById('superadminSchoolSelect').value; refreshAdminData(); }
 
 function bukaDashboardAdmin() {
-  const a = adminState.akun, isSup = a.role === 'SUPERADMIN', isAdm = a.role === 'ADMIN_SEKOLAH';
+  const a = adminState.akun, isAdm = a.role === 'ADMIN_SEKOLAH';
   document.getElementById('startScreen').classList.add('hidden'); document.getElementById('adminScreen').classList.remove('hidden');
-  document.getElementById('adminRoleBadge').textContent = isSup ? 'SUPERADMIN • GUGUS H. AGUS SALIM' : (isAdm ? 'ADMIN SEKOLAH (1–6)' : `GURU KELAS ${a.tingkat}`);
-  document.getElementById('superadminControlBox').classList.toggle('hidden', !isSup);
+  document.getElementById('adminRoleBadge').textContent = isAdm ? 'ADMIN SEKOLAH (KELAS 1–6)' : ('PANEL GURU KELAS ' + a.tingkat);
   document.getElementById('schoolAdminFilterBox').classList.toggle('hidden', !isAdm);
-  document.getElementById('tabBtnSekolah').classList.toggle('hidden', !isSup);
-  document.getElementById('boxPengaturanSekolah').classList.toggle('hidden', !(isSup || isAdm));
-  document.getElementById('btnTambahGuru').classList.toggle('hidden', !(isSup || isAdm));
-  document.getElementById('forumPilihJenjangWrap').classList.toggle('hidden', !(isSup || isAdm));
-  document.getElementById('wrapTingkatRombelBaru').classList.toggle('hidden', !(isSup || isAdm));
-  document.getElementById('editorPilihTingkatWrap').classList.toggle('hidden', !(isSup || isAdm));
+  document.getElementById('boxPengaturanSekolah').classList.toggle('hidden', !isAdm);
+  document.getElementById('btnTambahGuru').classList.toggle('hidden', !isAdm);
+  document.getElementById('forumPilihJenjangWrap').classList.toggle('hidden', !isAdm);
+  document.getElementById('wrapTingkatRombelBaru').classList.toggle('hidden', !isAdm);
+  document.getElementById('editorPilihTingkatWrap').classList.toggle('hidden', !isAdm);
 
   document.getElementById('adminHeaderName').textContent = a.namaGuru;
-  document.getElementById('adminHeaderSub').textContent = adminState.sekolahAktif ? `${adminState.sekolahAktif.namaSekolah} • Kec. ${adminState.sekolahAktif.kecamatan}` : 'SAGAS CBT';
+  document.getElementById('adminHeaderSub').textContent = adminState.sekolahAktif.namaSekolah + ' • Kec. ' + adminState.sekolahAktif.kecamatan;
   renderSemuaTabAdmin();
 }
 
 function keluarAdmin() { if (forumInterval) clearInterval(forumInterval); document.getElementById('adminScreen').classList.add('hidden'); document.getElementById('startScreen').classList.remove('hidden'); muatPublicData(); }
 function pilihTabAdmin(tab) {
   if (forumInterval) clearInterval(forumInterval);
-  ['progres', 'leger', 'analisis', 'soal', 'rombel', 'forum', 'pengaturan', 'sekolah'].forEach(t => {
+  ['progres', 'leger', 'analisis', 'soal', 'rombel', 'forum', 'pengaturan'].forEach(t => {
     const c = t.charAt(0).toUpperCase() + t.slice(1);
     document.getElementById('adminTab' + c).classList.add('hidden'); document.getElementById('tabBtn' + c).classList.remove('active');
   });
@@ -956,19 +1328,11 @@ function pilihTabAdmin(tab) {
 }
 
 function getTingkatFilterAdmin() {
-  if (adminState.akun.role === 'SUPERADMIN') return document.getElementById('superadminKelasFilter').value;
   if (adminState.akun.role === 'ADMIN_SEKOLAH') return document.getElementById('schoolAdminKelasFilter').value;
   return adminState.akun.tingkat;
 }
 
 function renderSemuaTabAdmin() {
-  if (adminState.akun.role === 'SUPERADMIN') {
-    const s = document.getElementById('superadminSchoolSelect'); s.innerHTML = '';
-    (adminState.daftarSekolah || []).forEach(x => s.innerHTML += `<option value="${x.schoolId}">${x.namaSekolah} (${x.schoolId})</option>`);
-    if (adminState.sekolahAktif) s.value = adminState.sekolahAktif.schoolId;
-    renderTabKelolaSekolah();
-  }
-  if (!adminState.sekolahAktif) return;
   document.getElementById('linkSpreadsheetLeger').href = adminState.sekolahAktif.sheetUrl;
   isiFilterProgres(); renderAdminProgres(); siapkanFilterLeger(); siapkanFilterAnalisis();
   renderDropdownKelolaRombel(); renderDaftarPaketSoal(); isiDropdownShareForum(); renderPengaturanSekolahDanAkun();
@@ -977,9 +1341,9 @@ function renderSemuaTabAdmin() {
 function isiFilterProgres() {
   const tgk = getTingkatFilterAdmin();
   const sR = document.getElementById('filterRombelProgres'); sR.innerHTML = '<option value="ALL">Semua Rombel</option>';
-  adminState.rombelList.filter(r => tgk === 'ALL' || r.tingkat === tgk).forEach(r => sR.innerHTML += `<option value="${r.idRombel}">${r.namaRombel}</option>`);
+  adminState.rombelList.filter(r => tgk === 'ALL' || r.tingkat === tgk).forEach(r => sR.innerHTML += '<option value="' + r.idRombel + '">' + r.namaRombel + '</option>');
   const sT = document.getElementById('filterTokenProgres'); sT.innerHTML = '<option value="ALL">Semua Token</option>';
-  adminState.paketList.filter(p => tgk === 'ALL' || p.tingkat === tgk).forEach(p => sT.innerHTML += `<option value="${p.token}">${p.token} (${p.mapel})</option>`);
+  adminState.paketList.filter(p => tgk === 'ALL' || p.tingkat === tgk).forEach(p => sT.innerHTML += '<option value="' + p.token + '">' + p.token + ' (' + p.mapel + ')</option>');
 }
 
 function renderAdminProgres() {
@@ -990,27 +1354,26 @@ function renderAdminProgres() {
   list.forEach(s => {
     const rObj = adminState.rombelList.find(r => r.idRombel === s.idRombel), nR = rObj ? rObj.namaRombel : ('Kls ' + s.tingkat);
     const mt = adminState.progresList.filter(p => p.idRombel === s.idRombel && Number(p.absen) === Number(s.absen) && (tok === 'ALL' || p.token === tok));
-    if (!mt.length) { b++; tbody.innerHTML += `<tr><td><strong>${nR}</strong></td><td>${s.absen}</td><td>${s.nama}</td><td><span class="status-chip chip-gray">Belum Mulai</span></td><td>-</td></tr>`; }
+    if (!mt.length) { b++; tbody.innerHTML += '<tr><td><strong>' + nR + '</strong></td><td>' + s.absen + '</td><td>' + s.nama + '</td><td><span class="status-chip chip-gray">Belum Mulai</span></td><td>-</td></tr>'; }
     else {
       if (mt.some(x => x.status.startsWith('SELESAI'))) sl++; else m++;
-      const stH = mt.map(x => `<div><span class="status-chip ${x.status.startsWith('SELESAI') ? 'chip-green' : 'chip-blue'}">[${x.token}] ${x.status}</span>${x.pelanggaran > 0 ? ` <span class="status-chip chip-red">⚠ ${x.pelanggaran}x</span>` : ''}</div>`).join('');
-      const akH = mt.map(x => `<button type="button" class="icon-btn lock-icon" style="padding:3px 6px;font-size:10px" onclick="resetUjianSiswa(${x.rowIndex},'${s.nama}','${x.token}')">Reset ${x.token}</button>`).join('<br>');
-      tbody.innerHTML += `<tr><td><strong>${nR}</strong></td><td>${s.absen}</td><td>${s.nama}</td><td>${stH}</td><td>${akH}</td></tr>`;
+      const stH = mt.map(x => '<div><span class="status-chip ' + (x.status.startsWith('SELESAI') ? 'chip-green' : 'chip-blue') + '">[' + x.token + '] ' + x.status + '</span>' + (x.pelanggaran > 0 ? ' <span class="status-chip chip-red">⚠ ' + x.pelanggaran + 'x</span>' : '') + '</div>').join('');
+      const akH = mt.map(x => '<button type="button" class="icon-btn lock-icon" style="padding:3px 6px;font-size:10px" onclick="resetUjianSiswa(' + x.rowIndex + ',\\'' + s.nama + '\\',\\'' + x.token + '\\')">Reset ' + x.token + '</button>').join('<br>');
+      tbody.innerHTML += '<tr><td><strong>' + nR + '</strong></td><td>' + s.absen + '</td><td>' + s.nama + '</td><td>' + stH + '</td><td>' + akH + '</td></tr>';
     }
   });
-  document.getElementById('kpiProgresBox').innerHTML = `<div class="kpi-box"><strong>${list.length}</strong><span>Total</span></div><div class="kpi-box"><strong style="color:#15803d">${sl}</strong><span>Selesai</span></div><div class="kpi-box"><strong style="color:#1d4ed8">${m}</strong><span>Mengerjakan</span></div><div class="kpi-box"><strong style="color:#64748b">${b}</strong><span>Belum</span></div>`;
+  document.getElementById('kpiProgresBox').innerHTML = '<div class="kpi-box"><strong>' + list.length + '</strong><span>Total</span></div><div class="kpi-box"><strong style="color:#15803d">' + sl + '</strong><span>Selesai</span></div><div class="kpi-box"><strong style="color:#1d4ed8">' + m + '</strong><span>Mengerjakan</span></div><div class="kpi-box"><strong style="color:#64748b">' + b + '</strong><span>Belum</span></div>';
 }
 async function resetUjianSiswa(rowIndex, nama, tok) {
-  if (!confirm(`Reset status "${nama}" pada token ${tok}?`)) return;
+  if (!confirm('Reset status "' + nama + '" pada token ' + tok + '?')) return;
   const res = await callApi('resetProgresSiswaAdmin', { pin: adminPinCache, rowIndex }); alert(res.pesan); refreshAdminData();
 }
 
-// Leger Nilai
 function siapkanFilterLeger() {
   const tgk = getTingkatFilterAdmin(), sR = document.getElementById('legerRombelSelect'); sR.innerHTML = '';
-  adminState.rombelList.filter(r => tgk === 'ALL' || r.tingkat === tgk).forEach(r => sR.innerHTML += `<option value="${r.idRombel}">${r.namaRombel}</option>`);
+  adminState.rombelList.filter(r => tgk === 'ALL' || r.tingkat === tgk).forEach(r => sR.innerHTML += '<option value="' + r.idRombel + '">' + r.namaRombel + '</option>');
   const sJ = document.getElementById('legerJenisSelect'); sJ.innerHTML = '<option value="ALL">Semua Jenis Asesmen</option>';
-  (adminState.jenisAsesmenList || []).forEach(j => sJ.innerHTML += `<option value="${j.nama}">${j.nama}</option>`);
+  (adminState.jenisAsesmenList || []).forEach(j => sJ.innerHTML += '<option value="' + j.nama + '">' + j.nama + '</option>');
 }
 async function muatDataLeger() {
   const idRombel = document.getElementById('legerRombelSelect').value; if (!idRombel) return;
@@ -1018,26 +1381,26 @@ async function muatDataLeger() {
   const res = await callApi('getLegerNilaiRombel', { pin: adminPinCache, params: { idRombel, jenisAsesmen: document.getElementById('legerJenisSelect').value, kktp: Number(document.getElementById('legerKktp').value) || 75, rumus: document.getElementById('legerRumus').value } });
   if (!res.ok) return;
   lastLegerComputed = res; const l = res.leger, sek = res.sekolah;
-  document.getElementById('legerInfoBanner').innerHTML = `<strong>${sek.namaSekolah}</strong> • <strong>${l.namaRombel}</strong> • ${l.jenisAsesmen} • KKTP: ${l.kktp}`;
-  document.getElementById('printLegerSekolah').textContent = `LEGER NILAI — ${sek.namaSekolah.toUpperCase()}`;
-  document.getElementById('printLegerSub').textContent = `${l.namaRombel} • ${l.jenisAsesmen} • Sem ${sek.semester} • TA ${sek.tahunAjaran}`;
+  document.getElementById('legerInfoBanner').innerHTML = '<strong>' + sek.namaSekolah + '</strong> • <strong>' + l.namaRombel + '</strong> • ' + l.jenisAsesmen + ' • KKTP: ' + l.kktp;
+  document.getElementById('printLegerSekolah').textContent = 'LEGER NILAI — ' + sek.namaSekolah.toUpperCase();
+  document.getElementById('printLegerSub').textContent = l.namaRombel + ' • ' + l.jenisAsesmen + ' • Sem ' + sek.semester + ' • TA ' + sek.tahunAjaran;
   document.getElementById('sigNamaSekolah').textContent = sek.namaSekolah; document.getElementById('sigKepalaSekolah').textContent = sek.kepalaSekolah || '........................';
   document.getElementById('sigNipKepala').textContent = sek.nipKepalaSekolah || '....................'; document.getElementById('sigNamaRombel').textContent = l.namaRombel;
   document.getElementById('sigWaliKelas').textContent = res.waliKelas.nama; document.getElementById('sigNipWali').textContent = res.waliKelas.nip || '....................';
 
   if (!l.mapelColumns.length) { document.getElementById('legerTableWrap').innerHTML = '<div class="detail-box">Belum ada nilai pada jenis asesmen ini.</div>'; return; }
-  const thM = l.mapelColumns.map(m => `<th style="text-align:center">${m}</th>`).join('');
+  const thM = l.mapelColumns.map(m => '<th style="text-align:center">' + m + '</th>').join('');
   const tb = l.rows.map(r => {
-    const tds = l.mapelColumns.map(m => { const v = r.nilaiPerMapel[m]; return v === null ? `<td style="text-align:center;color:#94a3b8">-</td>` : `<td style="text-align:center;font-weight:700;color:${v >= l.kktp ? '#15803d' : '#dc2626'}">${v}</td>`; }).join('');
-    return `<tr><td style="text-align:center">${r.absen}</td><td><strong>${r.nama}</strong></td>${tds}<td style="text-align:center;font-weight:800">${r.jumlahMapelTerisi ? r.jumlahNilai : '-'}</td><td style="text-align:center;font-weight:800;color:#1d4ed8">${r.jumlahMapelTerisi ? r.rataRata : '-'}</td><td style="text-align:center;font-weight:800">${r.peringkat}</td><td style="text-align:center">${r.tuntasCount}/${l.mapelColumns.length}</td></tr>`;
+    const tds = l.mapelColumns.map(m => { const v = r.nilaiPerMapel[m]; return v === null ? '<td style="text-align:center;color:#94a3b8">-</td>' : '<td style="text-align:center;font-weight:700;color:' + (v >= l.kktp ? '#15803d' : '#dc2626') + '">' + v + '</td>'; }).join('');
+    return '<tr><td style="text-align:center">' + r.absen + '</td><td><strong>' + r.nama + '</strong></td>' + tds + '<td style="text-align:center;font-weight:800">' + (r.jumlahMapelTerisi ? r.jumlahNilai : '-') + '</td><td style="text-align:center;font-weight:800;color:#1d4ed8">' + (r.jumlahMapelTerisi ? r.rataRata : '-') + '</td><td style="text-align:center;font-weight:800">' + r.peringkat + '</td><td style="text-align:center">' + r.tuntasCount + '/' + l.mapelColumns.length + '</td></tr>';
   }).join('');
-  document.getElementById('legerTableWrap').innerHTML = `<table><thead><tr><th>Abs</th><th>Nama Siswa</th>${thM}<th>Jumlah</th><th>Rata2</th><th>Rank</th><th>Tuntas</th></tr></thead><tbody>${tb}</tbody></table>`;
+  document.getElementById('legerTableWrap').innerHTML = '<table><thead><tr><th>Abs</th><th>Nama Siswa</th>' + thM + '<th>Jumlah</th><th>Rata2</th><th>Rank</th><th>Tuntas</th></tr></thead><tbody>' + tb + '</tbody></table>';
 }
 function unduhCsvLeger() {
   if (!lastLegerComputed) return; const l = lastLegerComputed.leger, sek = lastLegerComputed.sekolah;
-  const rows = [[`LEGER NILAI - ${sek.namaSekolah}`], [`Rombel: ${l.namaRombel}`, `Jenis: ${l.jenisAsesmen}`, `KKTP: ${l.kktp}`], [], ['Absen', 'Nama Siswa', ...l.mapelColumns, 'Jumlah', 'Rata-Rata', 'Peringkat', 'Tuntas']];
-  l.rows.forEach(r => rows.push([r.absen, r.nama, ...l.mapelColumns.map(m => r.nilaiPerMapel[m] ?? '-'), r.jumlahNilai, r.rataRata, r.peringkat, `${r.tuntasCount}/${l.mapelColumns.length}`]));
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8;' })); a.download = `Leger_${l.namaRombel}.csv`; a.click();
+  const rows = [['LEGER NILAI - ' + sek.namaSekolah], ['Rombel: ' + l.namaRombel, 'Jenis: ' + l.jenisAsesmen, 'KKTP: ' + l.kktp], [], ['Absen', 'Nama Siswa', ...l.mapelColumns, 'Jumlah', 'Rata-Rata', 'Peringkat', 'Tuntas']];
+  l.rows.forEach(r => rows.push([r.absen, r.nama, ...l.mapelColumns.map(m => r.nilaiPerMapel[m] ?? '-'), r.jumlahNilai, r.rataRata, r.peringkat, r.tuntasCount + '/' + l.mapelColumns.length]));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\\uFEFF' + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(';')).join('\\r\\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'Leger_' + l.namaRombel + '.csv'; a.click();
 }
 async function simpanLegerKeSheets() {
   const b = document.getElementById('btnSimpanLegerSheet'); b.disabled = true; b.textContent = 'Menyimpan...';
@@ -1045,10 +1408,9 @@ async function simpanLegerKeSheets() {
   b.disabled = false; b.textContent = '📗 Simpan ke Sheets'; alert(res.pesan);
 }
 
-// Analisis & Grafik
 function siapkanFilterAnalisis() {
   const tgk = getTingkatFilterAdmin(), sR = document.getElementById('analisisRombelSelect'); sR.innerHTML = '';
-  adminState.rombelList.filter(r => tgk === 'ALL' || r.tingkat === tgk).forEach(r => sR.innerHTML += `<option value="${r.idRombel}">${r.namaRombel}</option>`);
+  adminState.rombelList.filter(r => tgk === 'ALL' || r.tingkat === tgk).forEach(r => sR.innerHTML += '<option value="' + r.idRombel + '">' + r.namaRombel + '</option>');
   onAnalisisRombelChange();
 }
 function onAnalisisRombelChange() {
@@ -1056,7 +1418,7 @@ function onAnalisisRombelChange() {
   const pkts = adminState.paketList.filter(p => (p.tingkat === tgk || tgk === 'ALL') && (p.idRombel === 'ALL' || p.idRombel === idR));
   const sU = document.getElementById('analisisTokenUtama'), sRem = document.getElementById('analisisTokenRemidi');
   sU.innerHTML = ''; sRem.innerHTML = '<option value="NONE">-- Tanpa Remidi --</option>';
-  pkts.forEach(p => { sU.innerHTML += `<option value="${p.token}">${p.token} (${p.mapel})</option>`; sRem.innerHTML += `<option value="${p.token}">${p.token}</option>`; });
+  pkts.forEach(p => { sU.innerHTML += '<option value="' + p.token + '">' + p.token + ' (' + p.mapel + ')</option>'; sRem.innerHTML += '<option value="' + p.token + '">' + p.token + '</option>'; });
   onAnalisisTokenUtamaChange();
 }
 function onAnalisisTokenUtamaChange() {
@@ -1092,22 +1454,22 @@ function renderAnalisisDanGrafik() {
   const pct = sis.length ? Math.round(((tUt + tRm) / sis.length) * 100) : 0;
   lastAnalisisComputed = { namaRombel: nRmb, tokenUtama: tU, tokenRemidi: tR === 'NONE' ? '-' : tR, kktp, rumusLabel: rumus, hasilSiswa: hasil };
 
-  document.getElementById('analisisKpiGrid').innerHTML = `<div class="kpi-box"><strong>${avg}</strong><span>Rata-Rata</span></div><div class="kpi-box"><strong style="color:#15803d">${tUt}</strong><span>Tuntas Utama</span></div><div class="kpi-box"><strong style="color:#1d4ed8">${tRm}</strong><span>Tuntas Remidi</span></div><div class="kpi-box"><strong style="color:#dc2626">${bTn}</strong><span>Belum Tuntas</span></div>`;
-  document.getElementById('badgePersenTuntas').textContent = `${pct}% Tuntas`;
+  document.getElementById('analisisKpiGrid').innerHTML = '<div class="kpi-box"><strong>' + avg + '</strong><span>Rata-Rata</span></div><div class="kpi-box"><strong style="color:#15803d">' + tUt + '</strong><span>Tuntas Utama</span></div><div class="kpi-box"><strong style="color:#1d4ed8">' + tRm + '</strong><span>Tuntas Remidi</span></div><div class="kpi-box"><strong style="color:#dc2626">' + bTn + '</strong><span>Belum Tuntas</span></div>';
+  document.getElementById('badgePersenTuntas').textContent = pct + '% Tuntas';
 
   const segs = [{ label: 'Tuntas Utama', value: tUt, color: '#16a34a' }, { label: 'Tuntas Remidi', value: tRm, color: '#2563eb' }, { label: 'Belum Tuntas', value: bTn, color: '#dc2626' }, { label: 'Belum Ujian', value: bUj, color: '#94a3b8' }];
   const tot = segs.reduce((a, b) => a + b.value, 0), circ = 2 * Math.PI * 48; let off = 0, cirH = '';
-  segs.forEach(g => { if (g.value > 0 && tot > 0) { const d = (g.value / tot) * circ; cirH += `<circle cx="67.5" cy="67.5" r="48" fill="none" stroke="${g.color}" stroke-width="17" stroke-dasharray="${d} ${circ}" stroke-dashoffset="${-off}" transform="rotate(-90 67.5 67.5)"/>`; off += d; } });
-  if (!tot) cirH = `<circle cx="67.5" cy="67.5" r="48" fill="none" stroke="#e2e8f0" stroke-width="17"/>`;
-  document.getElementById('chartKetuntasanWrap').innerHTML = `<svg width="135" height="135">${cirH}<text x="67.5" y="72" text-anchor="middle" font-size="17" font-weight="800">${pct}%</text></svg><div class="legend-list">${segs.map(g => `<div class="legend-row"><span class="legend-dot" style="background:${g.color}"></span><span>${g.label}: <strong>${g.value}</strong></span></div>`).join('')}</div>`;
+  segs.forEach(g => { if (g.value > 0 && tot > 0) { const d = (g.value / tot) * circ; cirH += '<circle cx="67.5" cy="67.5" r="48" fill="none" stroke="' + g.color + '" stroke-width="17" stroke-dasharray="' + d + ' ' + circ + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 67.5 67.5)"/>'; off += d; } });
+  if (!tot) cirH = '<circle cx="67.5" cy="67.5" r="48" fill="none" stroke="#e2e8f0" stroke-width="17"/>';
+  document.getElementById('chartKetuntasanWrap').innerHTML = '<svg width="135" height="135">' + cirH + '<text x="67.5" y="72" text-anchor="middle" font-size="17" font-weight="800">' + pct + '%</text></svg><div class="legend-list">' + segs.map(g => '<div class="legend-row"><span class="legend-dot" style="background:' + g.color + '"></span><span>' + g.label + ': <strong>' + g.value + '</strong></span></div>').join('') + '</div>';
 
   const bars = [{ l: '< 60', v: d1, c: '#dc2626' }, { l: '60-74', v: d2, c: '#f59e0b' }, { l: '75-84', v: d3, c: '#2563eb' }, { l: '85-100', v: d4, c: '#16a34a' }];
   const mx = Math.max(1, ...bars.map(b => b.v));
-  document.getElementById('chartDistribusiWrap').innerHTML = `<svg width="100%" viewBox="0 0 360 150" style="max-width:420px;display:block;margin:0 auto"><line x1="16" y1="125" x2="344" y2="125" stroke="#cbd5e1"/>${bars.map((b, i) => { const x = 30 + i * 82, h = Math.round((b.v / mx) * 100), y = 125 - h; return `<rect x="${x}" y="${y}" width="52" height="${h}" rx="6" fill="${b.c}"/><text x="${x + 26}" y="${y - 5}" text-anchor="middle" font-size="12" font-weight="800">${b.v}</text><text x="${x + 26}" y="142" text-anchor="middle" font-size="11" font-weight="700">${b.l}</text>`; }).join('')}</svg>`;
+  document.getElementById('chartDistribusiWrap').innerHTML = '<svg width="100%" viewBox="0 0 360 150" style="max-width:420px;display:block;margin:0 auto"><line x1="16" y1="125" x2="344" y2="125" stroke="#cbd5e1"/>' + bars.map((b, i) => { const x = 30 + i * 82, h = Math.round((b.v / mx) * 100), y = 125 - h; return '<rect x="' + x + '" y="' + y + '" width="52" height="' + h + '" rx="6" fill="' + b.c + '"/><text x="' + (x + 26) + '" y="' + (y - 5) + '" text-anchor="middle" font-size="12" font-weight="800">' + b.v + '</text><text x="' + (x + 26) + '" y="142" text-anchor="middle" font-size="11" font-weight="700">' + b.l + '</text>'; }).join('') + '</svg>';
 
   document.getElementById('chartPerSiswaWrap').innerHTML = hasil.map(h => {
     const cF = h.skorAkhir === null ? '#cbd5e1' : (h.skorAkhir >= kktp ? '#16a34a' : '#dc2626');
-    return `<div class="student-bar-row"><div class="sb-head"><span>${h.absen}. ${h.nama}</span><span>Asli:${h.skorAsli ?? '-'} | Rem:${h.skorRemidi ?? '-'} → Akhir:${h.skorAkhir ?? '-'}</span></div><div class="sb-track"><div class="sb-fill" style="width:${h.skorAsli || 0}%;background:#64748b"></div></div>${h.skorRemidi !== null ? `<div class="sb-track"><div class="sb-fill" style="width:${h.skorRemidi}%;background:#f59e0b"></div></div>` : ''}<div class="sb-track"><div class="sb-fill" style="width:${h.skorAkhir || 0}%;background:${cF}"></div></div></div>`;
+    return '<div class="student-bar-row"><div class="sb-head"><span>' + h.absen + '. ' + h.nama + '</span><span>Asli:' + (h.skorAsli ?? '-') + ' | Rem:' + (h.skorRemidi ?? '-') + ' → Akhir:' + (h.skorAkhir ?? '-') + '</span></div><div class="sb-track"><div class="sb-fill" style="width:' + (h.skorAsli || 0) + '%;background:#64748b"></div></div>' + (h.skorRemidi !== null ? '<div class="sb-track"><div class="sb-fill" style="width:' + h.skorRemidi + '%;background:#f59e0b"></div></div>' : '') + '<div class="sb-track"><div class="sb-fill" style="width:' + (h.skorAkhir || 0) + '%;background:' + cF + '"></div></div></div>';
   }).join('');
 
   const pkt = adminState.paketList.find(p => p.token === tU), recs = nil.filter(n => n.token === tU && Array.isArray(n.detailJawaban) && n.detailJawaban.length);
@@ -1115,17 +1477,17 @@ function renderAnalisisDanGrafik() {
     let okC = 0; recs.forEach(r => { if (r.detailJawaban[i] === 1) okC++; });
     const pB = Math.round((okC / recs.length) * 100), col = pB >= 75 ? '#16a34a' : (pB >= 50 ? '#f59e0b' : '#dc2626');
     const ks = (pkt.kisiKisi || []).find(k => Number(k.no) === i + 1);
-    return `<div style="margin-bottom:7px;font-size:11.5px"><div style="display:flex;justify-content:space-between;font-weight:700"><span>No.${i + 1}${ks ? ' • ' + ks.indikator : ''}</span><span style="color:${col}">${pB}% (${okC}/${recs.length})</span></div><div class="sb-track"><div class="sb-fill" style="width:${pB}%;background:${col}"></div></div></div>`;
+    return '<div style="margin-bottom:7px;font-size:11.5px"><div style="display:flex;justify-content:space-between;font-weight:700"><span>No.' + (i + 1) + (ks ? ' • ' + ks.indikator : '') + '</span><span style="color:' + col + '">' + pB + '% (' + okC + '/' + recs.length + ')</span></div><div class="sb-track"><div class="sb-fill" style="width:' + pB + '%;background:' + col + '"></div></div></div>';
   }).join('');
 
-  document.getElementById('tbodyAnalisis').innerHTML = hasil.map(h => `<tr><td>${h.absen}</td><td><strong>${h.nama}</strong></td><td>${h.skorAsli ?? '-'}</td><td>${h.skorRemidi ?? '-'}</td><td><strong>${h.skorAkhir ?? '-'}</strong></td><td><span class="status-chip ${h.cl}">${h.statusLabel}</span></td></tr>`).join('');
+  document.getElementById('tbodyAnalisis').innerHTML = hasil.map(h => '<tr><td>' + h.absen + '</td><td><strong>' + h.nama + '</strong></td><td>' + (h.skorAsli ?? '-') + '</td><td>' + (h.skorRemidi ?? '-') + '</td><td><strong>' + (h.skorAkhir ?? '-') + '</strong></td><td><span class="status-chip ' + h.cl + '">' + h.statusLabel + '</span></td></tr>').join('');
 }
 
 function unduhCsvAnalisis() {
   if (!lastAnalisisComputed) return; const d = lastAnalisisComputed;
-  const rows = [['ANALISIS NILAI AKHIR - SAGAS CBT'], [`Rombel: ${d.namaRombel}`, `Utama: ${d.tokenUtama}`, `Remidi: ${d.tokenRemidi}`, `KKTP: ${d.kktp}`], [], ['Absen', 'Nama Siswa', 'Nilai Asli', 'Nilai Remidi', 'Nilai Akhir', 'Keterangan']];
+  const rows = [['ANALISIS NILAI AKHIR - SAGAS CBT'], ['Rombel: ' + d.namaRombel, 'Utama: ' + d.tokenUtama, 'Remidi: ' + d.tokenRemidi, 'KKTP: ' + d.kktp], [], ['Absen', 'Nama Siswa', 'Nilai Asli', 'Nilai Remidi', 'Nilai Akhir', 'Keterangan']];
   d.hasilSiswa.forEach(h => rows.push([h.absen, h.nama, h.skorAsli ?? '-', h.skorRemidi ?? '-', h.skorAkhir ?? '-', h.statusLabel]));
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8;' })); a.download = `Analisis_${d.namaRombel}_${d.tokenUtama}.csv`; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\\uFEFF' + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(';')).join('\\r\\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'Analisis_' + d.namaRombel + '_' + d.tokenUtama + '.csv'; a.click();
 }
 async function simpanAnalisisKeGoogleSheets() {
   if (!lastAnalisisComputed) return; const b = document.getElementById('btnSimpanAnalisisSheet'); b.disabled = true;
@@ -1133,36 +1495,35 @@ async function simpanAnalisisKeGoogleSheets() {
   b.disabled = false; alert(res.pesan);
 }
 
-// Soal, Mapel, Jenis & Kisi-Kisi
 function renderDaftarPaketSoal() {
   const tgk = getTingkatFilterAdmin(), c = document.getElementById('listPaketContainer'); c.innerHTML = '';
   const list = adminState.paketList.filter(p => tgk === 'ALL' || p.tingkat === tgk);
   if (!list.length) { c.innerHTML = '<div class="detail-box">Belum ada paket soal.</div>'; return; }
   list.forEach(p => {
     const idx = adminState.paketList.indexOf(p), akt = p.status === 'AKTIF';
-    c.innerHTML += `<div class="detail-box" style="background:#fff"><div><span class="status-chip chip-blue">Kelas ${p.tingkat}</span> <span class="status-chip ${akt ? 'chip-green' : 'chip-red'}">${p.status}</span> <strong>Token: ${p.token}</strong><div style="font-weight:700;margin-top:4px">${p.namaPaket}</div><div style="font-size:11.5px;color:#64748b">${p.jenisAsesmen} • <strong>${p.mapel}</strong> • ${p.jumlahSoal} Soal</div></div><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px"><button type="button" class="icon-btn grid-icon" onclick="bukaEditorPaket(${idx})">✏️ Edit</button><button type="button" class="icon-btn amber-icon" onclick="duplikasiPaket(${idx})">📋 Duplikasi (Remidi)</button><button type="button" class="icon-btn green-icon" onclick="unduhPaketCsv(${idx})">⬇ Unduh CSV</button><button type="button" class="icon-btn" onclick="ubahStatusToken(${p.rowIndex},'${akt ? 'NONAKTIF' : 'AKTIF'}')">${akt ? '⏸ Nonaktif' : '▶ Aktif'}</button><button type="button" class="icon-btn lock-icon" onclick="konfirmasiHapusPaket(${p.rowIndex},'${p.token}')">🗑 Hapus</button></div></div>`;
+    c.innerHTML += '<div class="detail-box" style="background:#fff"><div><span class="status-chip chip-blue">Kelas ' + p.tingkat + '</span> <span class="status-chip ' + (akt ? 'chip-green' : 'chip-red') + '">' + p.status + '</span> <strong>Token: ' + p.token + '</strong><div style="font-weight:700;margin-top:4px">' + p.namaPaket + '</div><div style="font-size:11.5px;color:#64748b">' + p.jenisAsesmen + ' • <strong>' + p.mapel + '</strong> • ' + p.jumlahSoal + ' Soal</div></div><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px"><button type="button" class="icon-btn grid-icon" onclick="bukaEditorPaket(' + idx + ')">✏️ Edit</button><button type="button" class="icon-btn amber-icon" onclick="duplikasiPaket(' + idx + ')">📋 Duplikasi (Remidi)</button><button type="button" class="icon-btn green-icon" onclick="unduhPaketCsv(' + idx + ')">⬇ Unduh CSV</button><button type="button" class="icon-btn" onclick="ubahStatusToken(' + p.rowIndex + ',\\'' + (akt ? 'NONAKTIF' : 'AKTIF') + '\\')">' + (akt ? '⏸ Nonaktif' : '▶ Aktif') + '</button><button type="button" class="icon-btn lock-icon" onclick="konfirmasiHapusPaket(' + p.rowIndex + ',\\'' + p.token + '\\')">🗑 Hapus</button></div></div>';
   });
 }
-async function konfirmasiHapusPaket(rowIndex, tok) { if (!confirm(`Hapus paket soal "${tok}"?`)) return; const r = await callApi('hapusPaketSoal', { pin: adminPinCache, rowIndex }); alert(r.pesan); refreshAdminData(); }
+async function konfirmasiHapusPaket(rowIndex, tok) { if (!confirm('Hapus paket soal "' + tok + '"?')) return; const r = await callApi('hapusPaketSoal', { pin: adminPinCache, rowIndex }); alert(r.pesan); refreshAdminData(); }
 async function ubahStatusToken(rowIndex, statusBaru) { await callApi('toggleStatusToken', { pin: adminPinCache, rowIndex, statusBaru }); refreshAdminData(); }
 
 function isiDropdownReferensiPaket(selJ, selM, selR) {
   const tgk = adminState.akun.role === 'GURU' ? adminState.akun.tingkat : document.getElementById('editPaketTingkat').value;
-  const rEl = document.getElementById('editPaketRombel'); rEl.innerHTML = `<option value="ALL">Semua Rombel Kelas ${tgk}</option>`;
-  adminState.rombelList.filter(r => r.tingkat === tgk).forEach(r => rEl.innerHTML += `<option value="${r.idRombel}">${r.namaRombel}</option>`);
+  const rEl = document.getElementById('editPaketRombel'); rEl.innerHTML = '<option value="ALL">Semua Rombel Kelas ' + tgk + '</option>';
+  adminState.rombelList.filter(r => r.tingkat === tgk).forEach(r => rEl.innerHTML += '<option value="' + r.idRombel + '">' + r.namaRombel + '</option>');
   if (selR) rEl.value = selR;
   const jEl = document.getElementById('editJenisAsesmen'); jEl.innerHTML = '';
-  (adminState.jenisAsesmenList || []).forEach(j => jEl.innerHTML += `<option value="${j.nama}">${j.nama}</option>`);
+  (adminState.jenisAsesmenList || []).forEach(j => jEl.innerHTML += '<option value="' + j.nama + '">' + j.nama + '</option>');
   if (selJ) jEl.value = selJ;
   const mEl = document.getElementById('editMapelDasar'); mEl.innerHTML = '';
-  (adminState.mapelList || []).forEach(m => mEl.innerHTML += `<option value="${m.nama}">${m.nama}</option>`);
-  if (selM) { const b = String(selM).replace(/\s+[1-6]$/, '').trim(); if (Array.from(mEl.options).some(o => o.value === b)) mEl.value = b; }
+  (adminState.mapelList || []).forEach(m => mEl.innerHTML += '<option value="' + m.nama + '">' + m.nama + '</option>');
+  if (selM) { const b = String(selM).replace(/\\s+[1-6]$/, '').trim(); if (Array.from(mEl.options).some(o => o.value === b)) mEl.value = b; }
   updatePreviewMapelKelas();
 }
 function onEditorTingkatChange() { isiDropdownReferensiPaket(document.getElementById('editJenisAsesmen').value, document.getElementById('editMapelDasar').value, null); }
 function updatePreviewMapelKelas() {
   const tgk = adminState.akun.role === 'GURU' ? adminState.akun.tingkat : document.getElementById('editPaketTingkat').value;
-  document.getElementById('lblPreviewMapelKelas').textContent = `${document.getElementById('editMapelDasar').value} ${tgk}`;
+  document.getElementById('lblPreviewMapelKelas').textContent = document.getElementById('editMapelDasar').value + ' ' + tgk;
 }
 async function tambahMapelPrompt() {
   const n = prompt('Nama mata pelajaran baru (misal: BTA, Informatika):'); if (!n) return;
@@ -1196,14 +1557,14 @@ function bukaEditorPaket(idx) {
 }
 function duplikasiPaket(idx) {
   const p = adminState.paketList[idx]; bukaEditorPaket(idx);
-  document.getElementById('editorTitle').textContent = `Duplikasi (${p.token}) — Ubah Token`; document.getElementById('editRowIndex').value = 0;
+  document.getElementById('editorTitle').textContent = 'Duplikasi (' + p.token + ') — Ubah Token'; document.getElementById('editRowIndex').value = 0;
   document.getElementById('editToken').value = p.token + '_REMIDI'; document.getElementById('editNamaPaket').value = p.namaPaket + ' (Remidi)';
 }
 function tutupEditorPaket() { document.getElementById('editorPaketBox').classList.add('hidden'); }
 function renderEditorSoalList() {
   const l = document.getElementById('editorSoalList'); l.innerHTML = ''; document.getElementById('editTotalSoal').textContent = editorSoalTemp.length;
   editorSoalTemp.forEach((s, i) => {
-    l.innerHTML += `<div class="soal-editor-item"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong>Soal ${i + 1}</strong><button type="button" class="icon-btn lock-icon" onclick="editorSoalTemp.splice(${i},1);renderEditorSoalList()">Hapus</button></div><textarea rows="2" onchange="editorSoalTemp[${i}].q=this.value" style="margin-bottom:6px">${s.q || ''}</textarea><input type="text" placeholder="URL Gambar (opsional)" value="${s.img || ''}" onchange="editorSoalTemp[${i}].img=this.value" style="margin-bottom:6px;padding:7px"><input type="text" placeholder="A" value="${s.opts[0] || ''}" onchange="editorSoalTemp[${i}].opts[0]=this.value" style="margin-bottom:4px;padding:7px"><input type="text" placeholder="B" value="${s.opts[1] || ''}" onchange="editorSoalTemp[${i}].opts[1]=this.value" style="margin-bottom:4px;padding:7px"><input type="text" placeholder="C" value="${s.opts[2] || ''}" onchange="editorSoalTemp[${i}].opts[2]=this.value" style="margin-bottom:4px;padding:7px"><input type="text" placeholder="D" value="${s.opts[3] || ''}" onchange="editorSoalTemp[${i}].opts[3]=this.value" style="margin-bottom:6px;padding:7px"><select onchange="editorSoalTemp[${i}].ans=Number(this.value)" style="margin:0;padding:7px"><option value="0" ${s.ans === 0 ? 'selected' : ''}>Kunci: A</option><option value="1" ${s.ans === 1 ? 'selected' : ''}>Kunci: B</option><option value="2" ${s.ans === 2 ? 'selected' : ''}>Kunci: C</option><option value="3" ${s.ans === 3 ? 'selected' : ''}>Kunci: D</option></select></div>`;
+    l.innerHTML += '<div class="soal-editor-item"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong>Soal ' + (i + 1) + '</strong><button type="button" class="icon-btn lock-icon" onclick="editorSoalTemp.splice(' + i + ',1);renderEditorSoalList()">Hapus</button></div><textarea rows="2" onchange="editorSoalTemp[' + i + '].q=this.value" style="margin-bottom:6px">' + (s.q || '') + '</textarea><input type="text" placeholder="URL Gambar (opsional)" value="' + (s.img || '') + '" onchange="editorSoalTemp[' + i + '].img=this.value" style="margin-bottom:6px;padding:7px"><input type="text" placeholder="A" value="' + (s.opts[0] || '') + '" onchange="editorSoalTemp[' + i + '].opts[0]=this.value" style="margin-bottom:4px;padding:7px"><input type="text" placeholder="B" value="' + (s.opts[1] || '') + '" onchange="editorSoalTemp[' + i + '].opts[1]=this.value" style="margin-bottom:4px;padding:7px"><input type="text" placeholder="C" value="' + (s.opts[2] || '') + '" onchange="editorSoalTemp[' + i + '].opts[2]=this.value" style="margin-bottom:4px;padding:7px"><input type="text" placeholder="D" value="' + (s.opts[3] || '') + '" onchange="editorSoalTemp[' + i + '].opts[3]=this.value" style="margin-bottom:6px;padding:7px"><select onchange="editorSoalTemp[' + i + '].ans=Number(this.value)" style="margin:0;padding:7px"><option value="0" ' + (s.ans === 0 ? 'selected' : '') + '>Kunci: A</option><option value="1" ' + (s.ans === 1 ? 'selected' : '') + '>Kunci: B</option><option value="2" ' + (s.ans === 2 ? 'selected' : '') + '>Kunci: C</option><option value="3" ' + (s.ans === 3 ? 'selected' : '') + '>Kunci: D</option></select></div>';
   });
 }
 function tambahButirSoal() { editorSoalTemp.push({ q: '', img: '', opts: ['', '', '', ''], ans: 0 }); renderEditorSoalList(); }
@@ -1214,7 +1575,7 @@ function parseCsvMultiLine(text, d) {
     const ch = text[i], nx = text[i + 1];
     if (ch === '"') { if (inQ && nx === '"') { cur += '"'; i++; } else inQ = !inQ; }
     else if (ch === d && !inQ) { row.push(cur.trim()); cur = ''; }
-    else if ((ch === '\r' || ch === '\n') && !inQ) { if (ch === '\r' && nx === '\n') i++; row.push(cur.trim()); if (row.some(c => c)) rows.push(row); row = []; cur = ''; }
+    else if ((ch === '\\r' || ch === '\\n') && !inQ) { if (ch === '\\r' && nx === '\\n') i++; row.push(cur.trim()); if (row.some(c => c)) rows.push(row); row = []; cur = ''; }
     else cur += ch;
   }
   if (cur || row.length) { row.push(cur.trim()); if (row.some(c => c)) rows.push(row); }
@@ -1222,39 +1583,39 @@ function parseCsvMultiLine(text, d) {
 }
 function unduhTemplateCsv() {
   const rows = [['Pertanyaan', 'Pilihan A', 'Pilihan B', 'Pilihan C', 'Pilihan D', 'Kunci (A/B/C/D)', 'Link Gambar'], ['Hasil dari 15 + 20 adalah...', '25', '30', '35', '40', 'C', '']];
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.map(c => `"${c}"`).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'Template_Soal_SAGAS_CBT.csv'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\\uFEFF' + rows.map(r => r.map(c => '"' + c + '"').join(';')).join('\\r\\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'Template_Soal_SAGAS_CBT.csv'; a.click();
 }
 function unduhPaketCsv(idx) {
   const p = adminState.paketList[idx], rows = [['Pertanyaan', 'Pilihan A', 'Pilihan B', 'Pilihan C', 'Pilihan D', 'Kunci (A/B/C/D)', 'Link Gambar']];
   p.soal.forEach(s => rows.push([s.q, s.opts[0], s.opts[1], s.opts[2], s.opts[3], huruf[s.ans] || 'A', s.img || '']));
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8;' })); a.download = `Soal_${p.token}.csv`; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\\uFEFF' + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(';')).join('\\r\\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'Soal_' + p.token + '.csv'; a.click();
 }
 function handleUploadTemplate(ev) {
   const f = ev.target.files[0]; if (!f) return; const r = new FileReader();
   r.onload = e => {
-    const raw = e.target.result.replace(/^\uFEFF/, '').trim(), d = raw.includes(';') ? ';' : (raw.includes('\t') ? '\t' : ',');
+    const raw = e.target.result.replace(/^\\uFEFF/, '').trim(), d = raw.includes(';') ? ';' : (raw.includes('\\t') ? '\\t' : ',');
     const out = []; parseCsvMultiLine(raw, d).forEach((c, i) => { if (c.length < 6 || (i === 0 && c[0].toLowerCase().includes('pertanyaan'))) return; out.push({ q: c[0], opts: [c[1], c[2], c[3], c[4]], ans: Math.max(0, huruf.indexOf(String(c[5]).trim().toUpperCase())), img: c[6] || '' }); });
     ev.target.value = ''; if (!out.length) { alert('Format tidak terbaca.'); return; }
-    editorSoalTemp = out; renderEditorSoalList(); alert(`Berhasil mengimpor ${out.length} soal!`);
+    editorSoalTemp = out; renderEditorSoalList(); alert('Berhasil mengimpor ' + out.length + ' soal!');
   }; r.readAsText(f);
 }
 function unduhTemplateKisiCsv() {
   const rows = [['No_Soal', 'TP', 'Materi', 'Indikator_Soal', 'Level', 'Kunci'], ['1', 'Operasi hitung', 'Penjumlahan', 'Menentukan hasil penjumlahan bilangan cacah', 'L1', 'C']];
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.map(c => `"${c}"`).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'Template_Kisi_Kisi_SAGAS_CBT.csv'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\\uFEFF' + rows.map(r => r.map(c => '"' + c + '"').join(';')).join('\\r\\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'Template_Kisi_Kisi_SAGAS_CBT.csv'; a.click();
 }
 function handleUploadKisiCsv(ev) {
   const f = ev.target.files[0]; if (!f) return; const r = new FileReader();
   r.onload = e => {
-    const raw = e.target.result.replace(/^\uFEFF/, '').trim(), list = [];
+    const raw = e.target.result.replace(/^\\uFEFF/, '').trim(), list = [];
     parseCsvMultiLine(raw, raw.includes(';') ? ';' : ',').forEach((c, i) => { if ((i === 0 && c[0].toLowerCase().includes('no')) || c.length < 4) return; list.push({ no: Number(c[0]) || i, tp: c[1], materi: c[2], indikator: c[3], level: c[4] || 'L1', kunci: c[5] || '' }); });
-    ev.target.value = ''; editorKisiTemp = list; renderPreviewKisi(); alert(`Berhasil mengimpor ${list.length} kisi-kisi!`);
+    ev.target.value = ''; editorKisiTemp = list; renderPreviewKisi(); alert('Berhasil mengimpor ' + list.length + ' kisi-kisi!');
   }; r.readAsText(f);
 }
 function hapusKisiTemp() { editorKisiTemp = []; renderPreviewKisi(); }
 function renderPreviewKisi() {
   const b = document.getElementById('previewKisiBox'); if (!editorKisiTemp.length) { b.classList.add('hidden'); return; }
   b.classList.remove('hidden'); document.getElementById('countKisi').textContent = editorKisiTemp.length;
-  document.getElementById('previewKisiList').innerHTML = editorKisiTemp.map(k => `<div><strong>No.${k.no}</strong> [${k.materi}]: ${k.indikator}</div>`).join('');
+  document.getElementById('previewKisiList').innerHTML = editorKisiTemp.map(k => '<div><strong>No.' + k.no + '</strong> [' + k.materi + ']: ' + k.indikator + '</div>').join('');
 }
 async function simpanPaketKeServer() {
   const btn = document.getElementById('btnSimpanPaket'); btn.disabled = true;
@@ -1262,11 +1623,10 @@ async function simpanPaketKeServer() {
   btn.disabled = false; alert(res.pesan); if (res.ok) { tutupEditorPaket(); refreshAdminData(); }
 }
 
-// Rombel & Siswa
 function renderDropdownKelolaRombel() {
   const tgk = getTingkatFilterAdmin(), s = document.getElementById('selectKelolaRombel'), list = adminState.rombelList.filter(r => tgk === 'ALL' || r.tingkat === tgk);
   if (!list.length) { s.innerHTML = '<option value="">-- Belum ada rombel --</option>'; document.getElementById('boxKelolaSiswaRombel').classList.add('hidden'); return; }
-  s.innerHTML = ''; list.forEach(r => s.innerHTML += `<option value="${r.idRombel}">${r.namaRombel} (Kelas ${r.tingkat})</option>`); muatFormSiswaRombel();
+  s.innerHTML = ''; list.forEach(r => s.innerHTML += '<option value="' + r.idRombel + '">' + r.namaRombel + ' (Kelas ' + r.tingkat + ')</option>'); muatFormSiswaRombel();
 }
 function muatFormSiswaRombel() {
   const idR = document.getElementById('selectKelolaRombel').value, box = document.getElementById('boxKelolaSiswaRombel');
@@ -1276,7 +1636,7 @@ function muatFormSiswaRombel() {
 }
 function renderListInputSiswa() {
   const w = document.getElementById('listInputSiswa'); w.innerHTML = ''; document.getElementById('countSiswaRombel').textContent = siswaTempList.length;
-  siswaTempList.forEach((s, i) => w.innerHTML += `<div style="display:grid;grid-template-columns:54px 1fr 36px;gap:6px;margin-bottom:6px"><input type="number" value="${s.absen}" onchange="siswaTempList[${i}].absen=Number(this.value)" style="margin:0;padding:7px;text-align:center"><input type="text" value="${s.nama}" onchange="siswaTempList[${i}].nama=this.value" style="margin:0;padding:7px"><button type="button" class="icon-btn lock-icon" onclick="siswaTempList.splice(${i},1);renderListInputSiswa()">✖</button></div>`);
+  siswaTempList.forEach((s, i) => w.innerHTML += '<div style="display:grid;grid-template-columns:54px 1fr 36px;gap:6px;margin-bottom:6px"><input type="number" value="' + s.absen + '" onchange="siswaTempList[' + i + '].absen=Number(this.value)" style="margin:0;padding:7px;text-align:center"><input type="text" value="' + s.nama + '" onchange="siswaTempList[' + i + '].nama=this.value" style="margin:0;padding:7px"><button type="button" class="icon-btn lock-icon" onclick="siswaTempList.splice(' + i + ',1);renderListInputSiswa()">✖</button></div>');
 }
 function tambahBarisSiswa() { siswaTempList.push({ absen: siswaTempList.length + 1, nama: '' }); renderListInputSiswa(); }
 function bukaModalBuatRombel() { document.getElementById('modalBuatRombel').classList.remove('hidden'); }
@@ -1288,8 +1648,8 @@ async function prosesBuatRombel() {
 async function konfirmasiHapusRombel() { if (!confirm('Hapus rombel beserta siswanya?')) return; const r = await callApi('hapusRombel', { pin: adminPinCache, idRombelTarget: document.getElementById('selectKelolaRombel').value }); alert(r.pesan); if (r.ok) refreshAdminData(); }
 function bukaModalPasteSiswa() { document.getElementById('textareaPasteSiswa').value = ''; document.getElementById('modalPasteSiswa').classList.remove('hidden'); }
 function prosesPasteSiswa() {
-  const lines = document.getElementById('textareaPasteSiswa').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-  siswaTempList = lines.map((l, i) => ({ absen: i + 1, nama: l.replace(/^\d+[\.\)\-\s]+/, '').trim() })); tutupModal('modalPasteSiswa'); renderListInputSiswa();
+  const lines = document.getElementById('textareaPasteSiswa').value.split(/\\r?\\n/).map(l => l.trim()).filter(Boolean);
+  siswaTempList = lines.map((l, i) => ({ absen: i + 1, nama: l.replace(/^\\d+[\\.\\)\\-\\s]+/, '').trim() })); tutupModal('modalPasteSiswa'); renderListInputSiswa();
 }
 async function simpanSiswaKeServer() {
   const b = document.getElementById('btnSimpanSiswa'); b.disabled = true;
@@ -1297,19 +1657,18 @@ async function simpanSiswaKeServer() {
   b.disabled = false; alert(r.pesan); if (r.ok) refreshAdminData();
 }
 
-// Forum KKG
 function isiDropdownShareForum() {
   const s = document.getElementById('forumSharePaketSelect'); s.innerHTML = '<option value="0">-- Tidak melampirkan paket soal --</option>';
-  adminState.paketList.forEach(p => s.innerHTML += `<option value="${p.rowIndex}">[${p.token}] ${p.mapel} — ${p.namaPaket}</option>`);
+  adminState.paketList.forEach(p => s.innerHTML += '<option value="' + p.rowIndex + '">[' + p.token + '] ' + p.mapel + ' — ' + p.namaPaket + '</option>');
 }
 async function muatPesanForum() {
   const tgk = adminState.akun.role === 'GURU' ? adminState.akun.tingkat : document.getElementById('forumTingkatSelect').value;
   const res = await callApi('getForumData', { pin: adminPinCache, tingkatKelas: tgk }); if (!res.ok) return;
   const box = document.getElementById('forumChatBox');
-  box.innerHTML = !res.messages.length ? `<div style="text-align:center;color:#64748b;margin:auto">Belum ada diskusi di Forum Kelas ${tgk}.</div>` : res.messages.map(m => {
+  box.innerHTML = !res.messages.length ? '<div style="text-align:center;color:#64748b;margin:auto">Belum ada diskusi di Forum Kelas ' + tgk + '.</div>' : res.messages.map(m => {
     const mine = m.namaGuru === adminState.akun.namaGuru && m.schoolId === currentSchoolId;
-    const att = m.lampiranPaket ? `<div class="chat-attachment"><strong>📦 ${m.lampiranPaket.judulPaket}</strong> (${m.lampiranPaket.jumlahSoal} soal)<br><button type="button" class="icon-btn grid-icon" style="margin-top:4px" onclick="bukaModalSalinForum('${m.lampiranPaket.idShare}','${m.lampiranPaket.judulPaket}')">📥 Salin Soal</button></div>` : '';
-    return `<div class="chat-bubble ${mine ? 'mine' : ''}"><div class="chat-meta"><span>${m.namaGuru} (${m.namaSekolah})</span><span>${m.waktu}</span></div><div class="chat-text">${m.isiPesan}</div>${att}</div>`;
+    const att = m.lampiranPaket ? '<div class="chat-attachment"><strong>📦 ' + m.lampiranPaket.judulPaket + '</strong> (' + m.lampiranPaket.jumlahSoal + ' soal)<br><button type="button" class="icon-btn grid-icon" style="margin-top:4px" onclick="bukaModalSalinForum(\\'' + m.lampiranPaket.idShare + '\\',\\'' + m.lampiranPaket.judulPaket + '\\')">📥 Salin Soal</button></div>' : '';
+    return '<div class="chat-bubble ' + (mine ? 'mine' : '') + '"><div class="chat-meta"><span>' + m.namaGuru + ' (' + m.namaSekolah + ')</span><span>' + m.waktu + '</span></div><div class="chat-text">' + m.isiPesan + '</div>' + att + '</div>';
   }).join('');
   box.scrollTop = box.scrollHeight;
 }
@@ -1321,9 +1680,9 @@ async function kirimChatForum() {
   await callApi('kirimPesanForum', { pin: adminPinCache, tingkatKelas: tgk, isiPesan: teks, sharePaketRowIndex: sh }); muatPesanForum();
 }
 function bukaModalSalinForum(idShare, judul) {
-  document.getElementById('salinForumIdShare').value = idShare; document.getElementById('salinForumDesc').textContent = `Salin "${judul}":`;
+  document.getElementById('salinForumIdShare').value = idShare; document.getElementById('salinForumDesc').textContent = 'Salin "' + judul + '":';
   const s = document.getElementById('salinForumRombel'), tgk = adminState.akun.role === 'GURU' ? adminState.akun.tingkat : document.getElementById('forumTingkatSelect').value;
-  s.innerHTML = `<option value="ALL">Semua Rombel Kelas ${tgk}</option>`; adminState.rombelList.filter(r => r.tingkat === tgk).forEach(r => s.innerHTML += `<option value="${r.idRombel}">${r.namaRombel}</option>`);
+  s.innerHTML = '<option value="ALL">Semua Rombel Kelas ' + tgk + '</option>'; adminState.rombelList.filter(r => r.tingkat === tgk).forEach(r => s.innerHTML += '<option value="' + r.idRombel + '">' + r.namaRombel + '</option>');
   document.getElementById('modalSalinForum').classList.remove('hidden');
 }
 async function eksekusiSalinForum() {
@@ -1332,7 +1691,6 @@ async function eksekusiSalinForum() {
   alert(r.pesan); if (r.ok) { tutupModal('modalSalinForum'); refreshAdminData(); }
 }
 
-// Pengaturan & Kelola Sekolah + Generator File index.html Sekolah Baru
 function renderPengaturanSekolahDanAkun() {
   const sek = adminState.sekolahAktif;
   if (sek) {
@@ -1342,7 +1700,7 @@ function renderPengaturanSekolahDanAkun() {
   }
   const c = document.getElementById('listAkunContainer'); c.innerHTML = '';
   adminState.akunList.forEach(a => {
-    c.innerHTML += `<div class="detail-box" style="background:#fff"><span class="status-chip ${a.role === 'ADMIN_SEKOLAH' ? 'chip-red' : 'chip-blue'}">${a.role === 'ADMIN_SEKOLAH' ? 'ADMIN SEKOLAH' : 'GURU KELAS ' + a.tingkat}</span><div style="display:grid;grid-template-columns:1.3fr 1fr;gap:6px;margin-top:6px"><input type="text" id="akNama_${a.rowIndex}" value="${a.namaGuru}" style="margin:0;padding:7px"><input type="text" id="akPin_${a.rowIndex}" value="${a.pin}" style="margin:0;padding:7px;text-align:center;font-weight:800"></div><input type="text" id="akNip_${a.rowIndex}" value="${a.nipGuru || ''}" placeholder="NIP Guru" style="margin:6px 0;padding:7px"><button type="button" class="btn-primary" style="padding:8px;font-size:12.5px" onclick="simpanAkunBtn(${a.rowIndex},'${a.tingkat}')">💾 Simpan Akun</button></div>`;
+    c.innerHTML += '<div class="detail-box" style="background:#fff"><span class="status-chip ' + (a.role === 'ADMIN_SEKOLAH' ? 'chip-red' : 'chip-blue') + '">' + (a.role === 'ADMIN_SEKOLAH' ? 'ADMIN SEKOLAH' : 'GURU KELAS ' + a.tingkat) + '</span><div style="display:grid;grid-template-columns:1.3fr 1fr;gap:6px;margin-top:6px"><input type="text" id="akNama_' + a.rowIndex + '" value="' + a.namaGuru + '" style="margin:0;padding:7px"><input type="text" id="akPin_' + a.rowIndex + '" value="' + a.pin + '" style="margin:0;padding:7px;text-align:center;font-weight:800"></div><input type="text" id="akNip_' + a.rowIndex + '" value="' + (a.nipGuru || '') + '" placeholder="NIP Guru" style="margin:6px 0;padding:7px"><button type="button" class="btn-primary" style="padding:8px;font-size:12.5px" onclick="simpanAkunBtn(' + a.rowIndex + ',\\'' + a.tingkat + '\\')">💾 Simpan Akun</button></div>';
   });
 }
 async function simpanPengaturanSekolahBtn() {
@@ -1358,67 +1716,35 @@ async function tambahAkunGuruPrompt() {
   const r = await callApi('simpanAkunGuruSekolah', { pinLogin: adminPinCache, payload: { rowIndex: 0, tingkat: tgk.trim(), namaGuru: nama.trim(), pin: pin.trim(), nipGuru: '' } });
   alert(r.pesan); if (r.ok) refreshAdminData();
 }
-
-function generateHtmlUntukSekolah(schoolId, namaSekolah) {
-  const fullDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-  return fullDoc
-    .replace(/const FIXED_SCHOOL_ID = "[^"]*";/, `const FIXED_SCHOOL_ID = "${schoolId}";`)
-    .replace(/<title>[^<]*<\/title>/, `<title>SAGAS CBT • ${namaSekolah}</title>`);
+function tutupModal(id) { document.getElementById(id).classList.add('hidden'); }
+<\/script>
+</body>
+</html>`;
 }
 
-function unduhHtmlSekolah(schoolId, namaSekolah) {
-  const htmlCode = generateHtmlUntukSekolah(schoolId, namaSekolah);
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([htmlCode], { type: 'text/html;charset=utf-8;' }));
-  a.download = 'index.html';
+function unduhHtmlSekolahBersih(schoolId, namaSekolah) {
+  const htmlCode = buildCleanSchoolHtml(schoolId, namaSekolah);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([htmlCode], { type: "text/html;charset=utf-8;" }));
+  a.download = "index.html";
   a.click();
-  alert(`File index.html khusus untuk ${namaSekolah} berhasil diunduh!\n\nUnggah ke folder "${schoolId}/index.html" pada repositori GitHub Anda.`);
+  alert(`File index.html bersih untuk ${namaSekolah} berhasil diunduh!\n\nTimpa file "${schoolId}/index.html" di repositori GitHub Anda dengan file ini.`);
 }
 
 function bukaModalKodeGithub(schoolId, namaSekolah) {
-  const htmlCode = generateHtmlUntukSekolah(schoolId, namaSekolah);
-  document.getElementById('kodeGithubDesc').innerHTML = `Di repositori GitHub <strong>sagascbtbmy.github.io</strong>, klik <em>Add file &gt; Create new file</em>, ketik nama file <code>${schoolId}/index.html</code>, lalu tempel kode di bawah ini:`;
-  document.getElementById('textareaKodeGithub').value = htmlCode;
-  document.getElementById('modalKodeGithub').classList.remove('hidden');
+  document.getElementById("kodeGithubDesc").innerHTML = `Buka file <code>${schoolId}/index.html</code> di repositori GitHub Anda, hapus seluruh isinya, lalu tempel kode bersih di bawah ini:`;
+  document.getElementById("textareaKodeGithub").value = buildCleanSchoolHtml(schoolId, namaSekolah);
+  document.getElementById("modalKodeGithub").classList.remove("hidden");
 }
 
 function salinTextareaGithub() {
-  const ta = document.getElementById('textareaKodeGithub');
+  const ta = document.getElementById("textareaKodeGithub");
   ta.select();
-  document.execCommand('copy');
-  alert('Kode index.html sekolah berhasil disalin! Silakan tempel di GitHub.');
+  document.execCommand("copy");
+  alert("Kode index.html sekolah berhasil disalin! Silakan timpa file di GitHub.");
 }
 
-function renderTabKelolaSekolah() {
-  document.getElementById('linkMasterSheet').href = adminState.masterUrl || '#';
-  const c = document.getElementById('listSekolahContainer'); c.innerHTML = '';
-  (adminState.daftarSekolah || []).forEach(s => {
-    c.innerHTML += `<div class="detail-box" style="background:#fff">
-      <div><span class="status-chip ${s.status === 'AKTIF' ? 'chip-green' : 'chip-red'}">${s.status}</span> <strong>${s.namaSekolah}</strong></div>
-      <div style="font-size:11.5px;color:#64748b;margin-top:2px">Folder GitHub: <code>/${s.schoolId}/index.html</code> • Kec. ${s.kecamatan}</div>
-      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">
-        <button type="button" class="icon-btn green-icon" onclick="unduhHtmlSekolah('${s.schoolId}','${s.namaSekolah}')">⬇ Unduh index.html</button>
-        <button type="button" class="icon-btn grid-icon" onclick="bukaModalKodeGithub('${s.schoolId}','${s.namaSekolah}')">📋 Salin Kode HTML</button>
-        <a href="${s.spreadsheetUrl}" target="_blank" class="icon-btn amber-icon" style="text-decoration:none">📗 Buka Sheets</a>
-      </div>
-    </div>`;
-  });
-}
-
-async function simpanProfilSekolahBtn() {
-  const b = document.getElementById('btnSimpanSekolah'); b.disabled = true; b.textContent = 'Membuat Database...';
-  const sId = document.getElementById('sekInputId').value.trim().toLowerCase();
-  const sNama = document.getElementById('sekInputNama').value.trim();
-  const r = await callApi('simpanProfilSekolah', { pin: adminPinCache, payload: { schoolId: sId, namaSekolah: sNama, kecamatan: document.getElementById('sekInputKec').value.trim(), kabupaten: document.getElementById('sekInputKab').value.trim(), pinAdmin: document.getElementById('sekInputPinAdmin').value.trim(), kodeKeluar: document.getElementById('sekInputKodeKeluar').value.trim(), status: document.getElementById('sekInputStatus').value } });
-  b.disabled = false; b.textContent = '🏫 Simpan & Buat Database Sekolah'; alert(r.pesan);
-  if (r.ok) { currentSchoolId = r.schoolId; refreshAdminData(); }
-}
-
-async function simpanPinSuperBaru() {
-  const r = await callApi('ubahPinSuperadmin', { pinLama: adminPinCache, pinBaru: document.getElementById('inputPinSuperBaru').value.trim() });
-  alert(r.pesan); if (r.ok) { adminPinCache = r.pinBaru; document.getElementById('inputPinSuperBaru').value = ''; }
-}
-function tutupModal(id) { document.getElementById(id).classList.add('hidden'); }
+function tutupModal(id) { document.getElementById(id).classList.add("hidden"); }
 </script>
 </body>
 </html>
