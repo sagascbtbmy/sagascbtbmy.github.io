@@ -38,7 +38,7 @@
     .icon-btn.green-icon{background:#f0fdf4;border-color:#86efac;color:#15803d}
     .icon-btn.amber-icon{background:#fffbeb;border-color:#fcd34d;color:#92400e}
     .icon-btn.lock-icon{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
-    .school-link-card{display:flex;justify-content:space-between;align-items:center;padding:12px;border:1.5px solid #e2e8f0;border-radius:12px;margin-bottom:8px;text-decoration:none;color:#0f172a;background:#f8fafc}
+    .school-link-card{display:flex;justify-content:space-between;align-items:center;padding:12px;border:1.5px solid #e2e8f0;border-radius:12px;margin-bottom:8px;text-decoration:none;color:#0f172a;background:#f8fafc;transition:.15s}
     .school-link-card:hover{border-color:#2563eb;background:#eff6ff}
     .dev-footer{text-align:center;font-size:11.5px;color:#475569;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:11px;line-height:1.5}
     .dev-footer strong{color:#0f172a;display:block;font-size:12px}
@@ -78,7 +78,7 @@
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
         <strong style="font-size:14.5px">🏫 Pilih Sekolah Peserta Asesmen:</strong>
-        <button type="button" class="icon-btn" onclick="muatPortalSekolah()" style="padding:4px 8px;font-size:11px">🔄 Segarkan</button>
+        <button type="button" class="icon-btn" onclick="muatPortalSekolah(true)" style="padding:4px 8px;font-size:11px">🔄 Segarkan</button>
       </div>
       <div id="portalSchoolList">
         <div class="detail-box">Memuat daftar sekolah terdaftar...</div>
@@ -187,6 +187,7 @@
 
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbzXLTEXCPGr3L0e44QVFTlZaxEJ-sR3dhjFHJGT9z_Lk62foH_8i-tPmEO1Wi5_wNo6/exec";
+const PORTAL_CACHE_KEY = "SAGAS_PORTAL_SCHOOLS_V2";
 let superPinCache = "";
 let superState = null;
 
@@ -230,29 +231,49 @@ async function callApi(action, payload = {}) {
   document.getElementById("webManifest").href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
 })();
 
-window.addEventListener("DOMContentLoaded", muatPortalSekolah);
+window.addEventListener("DOMContentLoaded", () => muatPortalSekolah(false));
 
-async function muatPortalSekolah() {
+function renderKartuSekolahPortal(list) {
   const box = document.getElementById("portalSchoolList");
-  box.innerHTML = '<div class="detail-box">Memuat daftar sekolah...</div>';
+  const aktifList = (list || []).filter(s => s.status === "AKTIF");
+  if (!aktifList.length) {
+    box.innerHTML = '<div class="detail-box">Belum ada sekolah aktif. Silakan masuk sebagai Superadmin untuk menambahkan sekolah.</div>';
+    return;
+  }
+  box.innerHTML = aktifList.map(s => `
+    <a href="./${s.schoolId}/" class="school-link-card">
+      <div>
+        <strong style="font-size:14.5px;color:#1e3a8a">${s.namaSekolah}</strong>
+        <div style="font-size:11.5px;color:#64748b">Kec. ${s.kecamatan} • Kab. ${s.kabupaten}</div>
+      </div>
+      <span style="font-weight:800;color:#2563eb;font-size:13px">Masuk →</span>
+    </a>
+  `).join("");
+}
+
+async function muatPortalSekolah(forceFresh) {
+  const box = document.getElementById("portalSchoolList");
+  const cachedRaw = !forceFresh ? localStorage.getItem(PORTAL_CACHE_KEY) : null;
+
+  if (cachedRaw) {
+    try {
+      renderKartuSekolahPortal(JSON.parse(cachedRaw));
+    } catch (e) {}
+  } else {
+    box.innerHTML = '<div class="detail-box">Memuat daftar sekolah...</div>';
+  }
+
   try {
-    const res = await callApi("getPortalSchools");
-    const list = (res.daftarSekolah || []).filter(s => s.status === "AKTIF");
-    if (!list.length) {
-      box.innerHTML = '<div class="detail-box">Belum ada sekolah aktif. Silakan masuk sebagai Superadmin untuk menambahkan sekolah.</div>';
-      return;
+    const resp = await fetch(API_URL + "?action=getPortalSchools");
+    const res = await resp.json();
+    if (res.ok && Array.isArray(res.daftarSekolah)) {
+      localStorage.setItem(PORTAL_CACHE_KEY, JSON.stringify(res.daftarSekolah));
+      renderKartuSekolahPortal(res.daftarSekolah);
     }
-    box.innerHTML = list.map(s => `
-      <a href="./${s.schoolId}/" class="school-link-card">
-        <div>
-          <strong style="font-size:14.5px;color:#1e3a8a">${s.namaSekolah}</strong>
-          <div style="font-size:11.5px;color:#64748b">Kec. ${s.kecamatan} • Kab. ${s.kabupaten}</div>
-        </div>
-        <span style="font-weight:800;color:#2563eb;font-size:13px">Masuk →</span>
-      </a>
-    `).join("");
   } catch (e) {
-    box.innerHTML = '<div class="detail-box">Gagal memuat daftar sekolah. Klik Segarkan.</div>';
+    if (!cachedRaw) {
+      box.innerHTML = '<div class="detail-box">Gagal memuat daftar sekolah. Klik Segarkan.</div>';
+    }
   }
 }
 
@@ -276,6 +297,9 @@ async function prosesLoginSuperadmin() {
     }
     superPinCache = p;
     superState = res;
+    if (Array.isArray(res.daftarSekolah)) {
+      localStorage.setItem(PORTAL_CACHE_KEY, JSON.stringify(res.daftarSekolah));
+    }
     tutupModal("modalLoginSuper");
     document.getElementById("portalScreen").classList.add("hidden");
     document.getElementById("superadminScreen").classList.remove("hidden");
@@ -288,7 +312,13 @@ async function prosesLoginSuperadmin() {
 
 async function refreshSuperadmin() {
   const res = await callApi("loginPanelDenganPin", { pin: superPinCache, schoolId: "" });
-  if (res.ok) { superState = res; renderSuperadminDashboard(); }
+  if (res.ok) {
+    superState = res;
+    if (Array.isArray(res.daftarSekolah)) {
+      localStorage.setItem(PORTAL_CACHE_KEY, JSON.stringify(res.daftarSekolah));
+    }
+    renderSuperadminDashboard();
+  }
 }
 
 function keluarSuperadmin() {
@@ -296,7 +326,7 @@ function keluarSuperadmin() {
   superState = null;
   document.getElementById("superadminScreen").classList.add("hidden");
   document.getElementById("portalScreen").classList.remove("hidden");
-  muatPortalSekolah();
+  muatPortalSekolah(false);
 }
 
 function pilihTabSuper(tab) {
@@ -1021,7 +1051,8 @@ async function muatPublicData() {
   selRombel.innerHTML = '<option value="">-- Memuat daftar kelas... --</option>';
   resetLangkah2Dan3();
   try {
-    const res = await callApi('getPublicInitData');
+    const resp = await fetch(API_URL + '?action=getPublicInitData&schoolId=' + encodeURIComponent(currentSchoolId));
+    const res = await resp.json();
     if (!res.ok) {
       document.getElementById('lblHeaderSekolah').textContent = 'Sekolah Tidak Aktif';
       selRombel.innerHTML = '<option value="">' + res.pesan + '</option>';
